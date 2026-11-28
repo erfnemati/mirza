@@ -1,184 +1,193 @@
-<p align="center"><img src="assets/icons/png/mirza-128.png" width="96" alt="Mirza logo"></p>
+<p align="center"><img src="assets/icons/png/mirza-128.png" width="88" alt="Mirza logo"></p>
 
-<h1 align="center">Mirza — voice typing for any app</h1>
+<h1 align="center">Mirza</h1>
+
+<p align="center"><strong>Speak. Mirza types into any text box.</strong></p>
 
 <p align="center">
-Press a shortcut, speak, and your words are typed wherever your cursor is.<br>
-Open-source speech-to-text dictation for <b>Linux, Windows, macOS and Android</b>.
+Open-source voice typing for Windows, macOS, Linux, and Android.<br>
+Choose your speech provider and use your own API key.
 </p>
 
 <p align="center">
-<a href="https://github.com/erfnemati/mirza/releases/latest"><img src="https://img.shields.io/github/v/release/erfnemati/mirza?label=download" alt="Latest release"></a>
-<a href="https://github.com/erfnemati/mirza/actions/workflows/ci.yml"><img src="https://github.com/erfnemati/mirza/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+<a href="https://github.com/erfnemati/mirza/releases/latest"><strong>Download Mirza</strong></a>
+· <a href="#quick-start">Quick start</a>
+· <a href="#what-speech-recognition-costs">API pricing</a>
+· <a href="https://erfnemati.github.io/mirza/">Product site</a>
 </p>
-
-Mirza (from «میرزا بنویس», "Mirza, write this down") is a small tray app that
-turns your voice into text in any program: your editor, browser, chat apps,
-email, terminal. It is very light: about 9 MB of memory while it waits.
-
-<p align="center"><img src="docs/screenshot.png" width="720" alt="Mirza's settings window: picking the speech service, API key, model and languages"></p>
-
-**What it costs:** the app is free and open source, but the speech
-recognition runs on a cloud service (**Soniox**, **OpenAI** or **ElevenLabs**)
-that you pay for yourself, with your own API key. You pay the service for the
-minutes you dictate. With Soniox that's roughly $0.12–0.15 per hour of speech
-(2026 prices; check the service's pricing page). Mirza shows what you've spent
-this month.
-
-## Why use it
-
-- **Typing is slow or painful for you.** Say it instead: long messages, notes,
-  emails, code comments.
-- **Talk to AI tools faster.** Dictate a long, messy prompt, then let ChatGPT,
-  Claude or any LLM clean it up and structure it.
-- **You write in more than one language.** Mix Persian (Farsi) and English in
-  the same sentence; Mirza types both correctly, half-spaces included.
-- **You want dictation that works everywhere.** Not just in one app or browser:
-  Wayland and X11 on Linux (KDE Plasma, GNOME), Windows, macOS, and Android
-  phones.
-
-It is an open-source alternative to tools like Wispr Flow, Superwhisper, and
-the built-in voice typing of Windows and macOS.
-
-## Features
-
-- **Global shortcuts.** Press to start and stop, or hold to talk. A single
-  key like Right Ctrl works on Windows and macOS.
-- **Live, real-time transcription**, typed as you speak each phrase.
-- **Services:** Soniox, OpenAI (GPT transcribe, Whisper) or ElevenLabs Scribe.
-  Switch between them from the tray.
-- **Recognition help:** language hints, and custom words for names and jargon.
-- **AI revision (optional):** a separate shortcut sends the text through an AI
-  model (Claude, OpenAI, Gemini, OpenRouter or your own local server) that
-  drops fillers and repeats, keeps your last correction, and fixes punctuation
-  and half-spaces, without translating. It can also polish the wording, lightly
-  or fully, with switches for plain words, formal Persian and digits. If the AI
-  fails, what you said is typed as is. See [docs/ai-revision.md](docs/ai-revision.md).
-- **Voice tasks (optional):** a shortcut of its own (a gesture on the phone).
-  Say a task and Mirza saves it to Google Tasks with a short title, in the
-  list that fits what you said. A task with a clock time also becomes a Google
-  Calendar event, so Google reminds you. A notification has **Undo** and
-  **Edit**, and a task said offline waits and is saved once Google can be
-  reached. See [docs/voice-tasks.md](docs/voice-tasks.md).
-- **Tray and settings:** a tray icon that shows when it's recording, and a
-  settings window with your usage and spend.
-- **Pauses** if you switch windows mid-sentence, so text never lands in the
-  wrong app.
-- **A short sound** when it starts and stops listening, so you don't have to
-  look.
-- **Tells you about new versions** (one check a day; can be turned off).
-- **Proxy support** (HTTP and SOCKS5). On Windows and macOS it uses the
-  system proxy that VPN apps set, unless you enter another one.
-
-**On Android**, Mirza is a small bubble over every app; you choose its size,
-its opacity and whether it shows the logo. Tap it and speak, and the text goes
-into the field you are in, in any app. A double tap, a long press, volume down
-or Android's accessibility button can start dictation, dictation revised by AI,
-or a voice task. On the lock screen Mirza types nothing: a task you say there
-waits on the phone until you unlock it and confirm the task.
 
 <p align="center">
-<img src="docs/android-home.png" width="230" alt="Mirza's home screen on Android: Mirza is ready, the bubble sits at the edge, and the settings follow">
-<img src="docs/android-dictation.png" width="230" alt="Dictation in a messaging app: the bubble has typed a Persian sentence with English words in it">
-<img src="docs/android-task.png" width="230" alt="A voice task: a long press on the bubble opens the task panel, which shows what Mirza hears">
+<img src="docs/media/mirza-speech-settings.webp" width="800" alt="Mirza’s desktop settings on Linux, showing Soniox, ElevenLabs, OpenAI and language hints for English, Arabic and Spanish">
 </p>
+
+<p align="center"><sub>Speech settings in the Linux development build.</sub></p>
+
+Mirza turns a shortcut into a microphone for the app you’re already using.
+Draft an email, reply in chat, or dictate a prompt into your editor. Keep the
+words you spoke, polish them with an optional AI step, or say a task and send
+it to Google Tasks.
+
+Use the same voice typing in Telegram, WhatsApp, Discord, Slack, Microsoft
+Teams, Gmail, Outlook, Google Docs, Microsoft Word, Notion, VS Code, ChatGPT,
+Gemini, and Claude. Open a text box as you normally would, then speak.
+
+In Persian, *mirza* was a title for scribes and clerks. The name comes from
+«میرزا بنویس», or “Mirza, write this down.” The app started as a personal project
+to make it easier to get a thought into writing.
+
+With thanks to [Ali Omidvar](https://github.com/aliomidvarrr).
+
+If you’re looking for a **Wispr Flow or Hex alternative**, Mirza is an option
+for people who want to choose how their voice is transcribed and pay their
+speech provider directly. [Wispr Flow](https://wisprflow.ai/) offers a managed
+dictation service. [Hex](https://anoma.ly/hex/) runs speech recognition on the
+device and exposes a local transcription API. Mirza uses a cloud speech provider
+for dictation and can use your own OpenAI-compatible server for optional text
+revision. See the [feature and pricing research](docs/marketing-research.md).
+
+## What you can do
+
+- **Type by speaking.** Press a shortcut to start and stop, or hold it while
+  you talk. Mirza streams speech to your chosen service and types the resulting
+  phrases into the text box you opened.
+- **Switch languages naturally.** Choose language hints and add words your
+  provider should listen for, such as project names. Language coverage and
+  within-sentence switching depend on the model.
+- **Get a cleaner draft.** Use a separate shortcut for optional AI revision.
+  Mirza can remove fillers and apply your last correction, or polish the whole
+  draft. If revision fails, Mirza types the original. [AI revision guide](docs/ai-revision.md)
+- **Say a task.** Save it to Google Tasks. If it has a clock time, Mirza can
+  also create a Google Calendar event. Voice tasks support Undo and Edit, and
+  tasks that are ready to send can wait for a connection. [Voice tasks guide](docs/voice-tasks.md)
+- **Copy a recent dictation on desktop.** Open Recent text in Settings to copy
+  the final version or the text before AI revision.
+- **Dictate from your phone.** Start from a floating Android bubble and set
+  gestures for dictation, revision, or voice tasks. [Android guide](docs/install-android.md)
+
+### Desktop preview
+
+The [development branch](https://github.com/erfnemati/mirza/tree/develop) adds a
+dictation practice field in **Shortcuts**. In **Recent text**, you can search
+both the original and revised text with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd>.
+These changes are planned for a future installer.
+
+<p align="center">
+<img src="docs/media/mirza-recent-text.webp" width="800" alt="Mirza’s Recent text search with English, Arabic mixed with English, and Spanish sample dictations">
+</p>
+
+<p align="center"><sub>Recent text in the desktop development build, with sample dictations.</sub></p>
+
+## Multilingual examples
+
+These are illustrative dictations. Mirza passes the languages you select to the
+provider as hints where the model supports them. Hear recorded samples on the
+[product site](https://erfnemati.github.io/mirza/#demo).
+
+| Language | Example |
+| --- | --- |
+| English | Please send me the updated proposal before Friday. |
+| Arabic + English | <span lang="ar" dir="rtl">أرسل لي رابط المشروع على <bdi dir="ltr">Slack</bdi> بعد الاجتماع.</span> |
+| Spanish | <span lang="es">Añade la revisión del presupuesto a mi lista para mañana.</span> |
+| Persian + English | <span lang="fa" dir="rtl">نسخهٔ جدید را در <bdi dir="ltr">GitHub</bdi> بررسی می‌کنم.</span> |
+
+[Soniox STT v6](https://docs.soniox.com/stt/concepts/supported-languages) supports
+60+ languages and can follow switches within a sentence. [ElevenLabs Scribe v2
+Realtime](https://elevenlabs.io/docs/overview/models#scribe-v2-realtime) supports
+90+. [OpenAI GPT Live Transcribe](https://developers.openai.com/api/docs/models/gpt-live-transcribe)
+accepts multiple language hints. These are provider capabilities, and individual
+models can perform differently across languages.
+
+## What speech recognition costs
+
+Mirza is MIT licensed and has no app subscription. You need an API key from
+one of these speech providers and the provider bills your account. These are
+public USD rates or estimates per hour of audio as of **November 27, 2026**.
+
+| Provider | Default model | Approx. USD / audio hour |
+| --- | --- | ---: |
+| [Soniox](https://soniox.com/pricing) | STT v6 Realtime (`stt-rt-v6`) | $0.12 |
+| [ElevenLabs](https://elevenlabs.io/pricing/api) | Scribe v2 Realtime (`scribe_v2_realtime`) | $0.22 |
+| [OpenAI](https://developers.openai.com/api/docs/pricing#transcription-models) | GPT Live Transcribe (`gpt-live-transcribe`) | $1.02 |
+
+Soniox bills for tokens. Actual costs vary with the provider, model, plan,
+and options such as custom terms. Optional AI revision and voice tasks may
+incur separate text-model charges. Check the provider’s pricing before use.
+
+At the Soniox estimate, 20 hours of audio cost about **$2.40**. At that pace,
+200 hours across ten months cost about **$24**. For comparison, [Wispr Flow
+Pro](https://wisprflow.ai/pricing) at $15 per month costs $150 across ten months
+of monthly billing. If you use 200 hours in one month instead, the Soniox
+estimate is still $24 and a month of Wispr Flow Pro is $15. Hex is free and
+transcribes on the device. Compare processing models and features as well as price.
 
 ## Install
 
-Download the file for your system from the
-**[latest release](https://github.com/erfnemati/mirza/releases/latest)**.
+Choose a file from the [latest GitHub release](https://github.com/erfnemati/mirza/releases/latest).
 
-### Linux
+| Platform | Download |
+| --- | --- |
+| Windows 10 / 11 (x64) | `Mirza-<version>-windows-x64-setup.exe` |
+| macOS 11+ (Apple Silicon and Intel) | `Mirza-<version>-macos-universal.dmg` |
+| Debian, Ubuntu, Mint | `mirza_*.deb` for AMD64 or ARM64 |
+| Fedora, openSUSE | `mirza-*.rpm` for x86_64 or aarch64 |
+| Other Linux | `mirza-<version>-linux-<arch>.tar.gz` |
+| Android 10+ | `Mirza-<version>-android.apk` |
 
-| Distribution | File | Command |
-|---|---|---|
-| Debian, Ubuntu, Mint | `mirza_<version>_amd64.deb` (or `arm64`) | `sudo apt install ./mirza_*.deb` |
-| Fedora, openSUSE | `mirza-<version>.x86_64.rpm` (or `aarch64`) | `sudo dnf install ./mirza-*.rpm` |
-| Others | `mirza-<version>-linux-<arch>.tar.gz` | unpack, then run `./install.sh` |
+<details>
+<summary>Platform setup and permissions</summary>
 
-Log out and back in once (so Mirza may use its virtual keyboard), then start
-**Mirza** from your app menu.
+- **Windows:** Run the per-user installer. The installer is unsigned, so
+  SmartScreen can show a warning. See the release notes for the portable ZIP.
+- **macOS:** Drag Mirza into Applications. Under **Privacy & Security** in
+  System Settings, choose **Open Anyway** if macOS blocks the first launch. Allow
+  **Microphone** and **Accessibility** so Mirza can listen and type.
+- **Linux:** Use `sudo apt install ./mirza_*.deb` on Debian or Ubuntu,
+  `sudo dnf install ./mirza-*.rpm` on Fedora, or
+  `sudo zypper install ./mirza-*.rpm` on openSUSE. For the tarball, extract it
+  and run `./install.sh`. Sign out and back in so Mirza can use its virtual keyboard.
+  Global shortcuts need KDE Plasma 6 or GNOME 48+. On other desktops, bind
+  `mirza toggle` in your desktop’s keyboard settings.
+- **Android:** Open the APK on your phone. The
+  [install guide](docs/install-android.md) covers Play Protect, restricted
+  accessibility settings, and Xiaomi phones.
 
-Global shortcuts need KDE Plasma 6 or GNOME 48 and later. On other desktops,
-bind the command `mirza toggle` to a key in your keyboard settings.
+</details>
 
-### Windows
+## Quick start
 
-Run `Mirza-<version>-windows-x64-setup.exe`. It installs for your user only,
-without administrator rights.
-
-The installer isn't signed yet, so Windows SmartScreen may warn you: click
-**More info**, then **Run anyway**.
-
-### macOS
-
-Open `Mirza-<version>-macos-universal.dmg` (Apple Silicon and Intel) and drag
-Mirza to Applications. The first time you open it:
-
-1. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
-2. Allow **Microphone** when asked.
-3. Allow **Accessibility**, so Mirza can see its shortcut and type.
-
-### Android
-
-Download `Mirza-<version>-android.apk` on the phone (Android 10 or newer) and
-open it. Mirza isn't in the Play Store, so Play Protect may warn you, and
-Android may call its accessibility switch a "restricted setting" until you
-allow it. The [Android install guide](docs/install-android.md) walks through
-both, and through the extra steps on Xiaomi phones.
-
-## Getting started
-
-1. Click the Mirza icon in the tray to open the settings.
-2. Choose a service and paste its API key. Get one here:
-   [Soniox](https://console.soniox.com),
-   [OpenAI](https://platform.openai.com/api-keys) or
+1. Open **Mirza** and choose **Speech service** in Settings.
+2. Add a key from [Soniox](https://console.soniox.com),
+   [OpenAI](https://platform.openai.com/api-keys), or
    [ElevenLabs](https://elevenlabs.io/app/settings/api-keys).
-3. Press **Ctrl+Alt+H** in any app and start talking; press it again to stop.
-   Or hold **Ctrl+Alt+J** while you talk. You can change both under
-   **Shortcuts**.
-4. Optional: turn on **AI revision** with a key for an AI provider
-   ([guide](docs/ai-revision.md)), and set up **Voice tasks** once with your
-   Google account ([guide](docs/voice-tasks.md)).
+3. Open a text box where you want to write. On desktop, press
+   <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> to start and again to stop,
+   or hold <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd>. Change either in
+   **Shortcuts**. On Android, tap the Mirza bubble.
+4. If you want, choose a provider for [AI revision](docs/ai-revision.md) or
+   connect Google for [voice tasks](docs/voice-tasks.md).
 
 ## Privacy
 
-- **When it listens:** audio is recorded only while you dictate or say a task.
-- **Where audio goes:** only to the speech service you picked.
-- **AI revision**, if you turn it on, sends the text (not the audio) to the AI
-  provider you picked, or to your own server.
-- **Voice tasks**, if you set them up, send the text to the AI provider you
-  chose for tasks, with the names of your task lists and the current date and
-  time, and then the task to your Google account (Google Tasks, and Google
-  Calendar for a task with a time).
-- **Your API keys** and the Google sign-in stay on your computer, readable only
-  by you. On the phone they are in the app's private storage; the Google
-  sign-in itself is kept by Google Play services.
-- **Your text:** on the computer, dictated text is kept in memory for the
-  "Recent text" list and never saved to disk. Voice tasks are different: each
-  task is saved in Mirza's data folder until Google has it, and the last 20
-  saved tasks stay there for Undo and Edit. On the phone, "Recent text", tasks
-  that wait and the lock-screen queue are kept in the app's private storage,
-  left out of backups; "Recent text" can be turned off. A task said on the lock
-  screen is sent nowhere until you unlock the phone and confirm it.
+- **Dictation:** Mirza records audio during a dictation or voice task and
+  sends it to the speech provider you chose. That provider’s policies apply.
+- **AI revision and voice tasks:** Optional features can send the transcript
+  to your selected AI provider. Voice tasks also send tasks to your Google
+  account and can use list names and date context to interpret the request.
+- **Local data:** Your API keys stay in local storage. Desktop recent dictation
+  is held in memory. Android recent text is kept in the app’s private storage
+  and can be disabled. The voice task queue and recent task data are saved on
+  the device so tasks can be retried, edited, or undone.
+- **Network settings:** Mirza supports HTTP and SOCKS5 proxies. Windows and
+  macOS can use the system proxy when you leave the override empty.
 
 ## Build from source
 
-Needs [Rust](https://rustup.rs). On Linux, you also need the WebKitGTK
-development files:
+Install [Rust](https://rustup.rs). On Linux, you’ll also need the development
+packages listed in the [CI workflow](.github/workflows/ci.yml).
 
 ```sh
-sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev   # Debian/Ubuntu
-cargo build --release -p mirza -p mirza-panel
-scripts/install-linux.sh    # optional: install for your user
+cargo build --release --locked -p mirza -p mirza-panel
 ```
 
-The Android app is in `android/`; see [docs/android-app.md](docs/android-app.md).
-
-Contributions are welcome. See [docs/testing.md](docs/testing.md) for a manual
-test checklist.
-
-## License
-
-[MIT](LICENSE)
+See the [Android build guide](docs/android-app.md),
+[manual test checklist](docs/testing.md), and [MIT license](LICENSE).

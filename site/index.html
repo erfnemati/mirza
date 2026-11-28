@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirza | Open-source speech-to-text and voice typing</title>
+  <meta name="description" content="Open-source voice typing for Linux, Windows, macOS and Android. Dictate in your language, clean up text with AI and use your own speech API key.">
+  <!-- language-links -->
+  <meta property="og:title" content="Mirza | Open-source speech-to-text and voice typing">
+  <meta property="og:description" content="Speak and Mirza types into any text box. Try multilingual voice typing and AI revision for messages, email and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://erfnemati.github.io/mirza/">
+  <meta name="theme-color" content="#071411">
+  <link rel="icon" href="./assets/mirza.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./showcase.css">
+  <!-- locale-strings -->
+  <script src="./i18n.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./showcase.js?v=2" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip" data-i18n="skip">Skip to content</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="./assets/mirza.svg" alt="" width="33" height="33">Mirza</a>
+      <nav aria-label="Main navigation" data-i18n-label="nav">
+        <a href="#demo" class="nav-demo" data-i18n="samples">Examples</a>
+        <a href="#comparison" class="nav-compare" data-i18n="compare">Compare</a>
+        <a href="#downloads" data-i18n="downloads">Downloads</a>
+        <a href="https://github.com/erfnemati/mirza" class="github"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#github"/></svg>GitHub</a>
+        <!-- language-menu -->
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wave"/></svg><span data-i18n="kicker">Open-source voice typing</span></p>
+          <h1 id="hero-title"><span data-i18n="hero1">Your voice,</span><em data-i18n="hero2">in writing.</em></h1>
+          <p class="intro" data-i18n="intro">Speak and Mirza types into any text box. Write messages, emails and drafts in the apps you already use.</p>
+          <div class="actions">
+            <a class="primary" id="hero-download" href="#downloads"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#download"/></svg><span data-i18n="get">Get Mirza</span></a>
+            <a class="demo-link" href="#demo"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#play"/></svg><span data-i18n="see">See how it works</span></a>
+          </div>
+        </div>
+        <div class="hero-voice">
+          <input id="hero-motion" class="sr-only hero-motion-toggle" type="checkbox" autocomplete="off">
+          <label class="hero-motion" for="hero-motion">
+            <span class="sr-only motion-label-default" data-i18n="heroPause">Pause animation</span>
+            <span class="sr-only motion-label-reduced" data-i18n="heroPlay">Play animation</span>
+            <svg class="icon motion-pause" aria-hidden="true"><use href="./assets/icons.svg#pause"/></svg>
+            <svg class="icon motion-play" aria-hidden="true"><use href="./assets/icons.svg#play"/></svg>
+          </label>
+          <div class="speech-chip" aria-hidden="true">
+            <span class="speech-mic"><svg class="icon"><use href="./assets/icons.svg#mic"/></svg></span>
+            <span class="speech-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="message-preview" aria-hidden="true">
+            <div class="message-label"><svg class="icon"><use href="./assets/icons.svg#text"/></svg><span data-i18n="heroMessage">New message</span></div>
+            <div class="message-field">
+              <span data-i18n="heroCaption">Send the updated draft.</span>
+              <span data-i18n="heroCaption2">The team meeting starts at ten.</span>
+              <span data-i18n="heroCaption3">I’ll add the numbers to the report.</span>
+            </div>
+            <div class="message-ready"><svg class="icon"><use href="./assets/icons.svg#task"/></svg><span data-i18n="heroReady">Ready to send</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="platform-bar">
+        <div class="wrap platforms"><span class="eyebrow" data-i18n="available">Available on</span>
+          <div class="platform-links">
+            <a href="#windows"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#windows"/></svg>Windows</a>
+            <a href="#macos"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#macos"/></svg>macOS</a>
+            <a href="#linux"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#linux"/></svg>Linux</a>
+            <a href="#android"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#android"/></svg>Android</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="app-examples section" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="apps-title" data-i18n="appsTitle">Any app with a text box.</h2>
+          <p data-i18n="appsIntro">Reply in a chat, write an email or fill in a web form. Open the text box you’d normally type in and start speaking.</p>
+        </div>
+        <div class="app-groups">
+          <div class="app-group">
+            <h3 data-i18n="appsChat">Messages</h3>
+            <ul><li><img src="./assets/apps/telegram.svg" width="18" height="18" alt="" loading="lazy"><bdi>Telegram</bdi></li><li><img src="./assets/apps/whatsapp.svg" width="18" height="18" alt="" loading="lazy"><bdi>WhatsApp</bdi></li><li><img src="./assets/apps/discord.svg" width="18" height="18" alt="" loading="lazy"><bdi>Discord</bdi></li><li><img src="./assets/apps/slack.svg" width="18" height="18" alt="" loading="lazy"><bdi>Slack</bdi></li><li><img src="./assets/apps/teams.svg" width="18" height="18" alt="" loading="lazy"><bdi>Microsoft Teams</bdi></li></ul>
+          </div>
+          <div class="app-group">
+            <h3 data-i18n="appsMail">Email</h3>
+            <ul><li><img src="./assets/apps/gmail.svg" width="18" height="18" alt="" loading="lazy"><bdi>Gmail</bdi></li><li><img src="./assets/apps/outlook.svg" width="18" height="18" alt="" loading="lazy"><bdi>Outlook</bdi></li></ul>
+          </div>
+          <div class="app-group">
+            <h3 data-i18n="appsDocs">Documents</h3>
+            <ul><li><img src="./assets/apps/google-docs.png" width="18" height="18" alt="" loading="lazy"><bdi>Google Docs</bdi></li><li><img src="./assets/apps/word.svg" width="18" height="18" alt="" loading="lazy"><bdi>Microsoft Word</bdi></li><li><img src="./assets/apps/notion.svg" width="18" height="18" alt="" loading="lazy"><bdi>Notion</bdi></li></ul>
+          </div>
+          <div class="app-group">
+            <h3 data-i18n="appsTools">Code and AI</h3>
+            <ul>
+              <li><img src="./assets/apps/vs-code.svg" width="18" height="18" alt="" loading="lazy"><bdi>VS Code</bdi></li>
+              <li><img src="./assets/apps/chatgpt.svg" width="18" height="18" alt="" loading="lazy"><bdi>ChatGPT</bdi></li>
+              <li><img src="./assets/apps/gemini.svg" width="18" height="18" alt="" loading="lazy"><bdi>Gemini</bdi></li>
+              <li><img src="./assets/apps/claude.svg" width="18" height="18" alt="" loading="lazy"><bdi>Claude</bdi></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="demo section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <div><p class="eyebrow"><span class="rule"></span><span data-i18n="samples">Examples</span></p><h2 id="demo-title" data-i18n="examplesTitle">Hear what becomes text.</h2></div>
+        </div>
+        <div class="showcase" data-showcase>
+          <div class="sample-menu" role="group" aria-label="Examples" data-i18n-label="samples">
+            <button type="button" data-clip="dictate" aria-pressed="true" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#mic"/></svg><span><strong data-i18n="dictation">Dictation</strong></span></button>
+            <button type="button" data-clip="revise" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#edit"/></svg><span><strong data-i18n="revision">AI revision</strong></span></button>
+            <button type="button" data-clip="task" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#task"/></svg><span><strong data-i18n="tasks">Voice task</strong></span></button>
+          </div>
+          <div class="sample-stage">
+            <div class="sample-transport" hidden>
+              <button type="button" class="sample-play" data-play aria-label="Play example" data-i18n-label="playerPlay"><span aria-hidden="true"></span></button>
+              <div class="sample-wave" aria-hidden="true"></div><span class="sample-clock" aria-hidden="true">0:00</span>
+            </div>
+            <div class="sample-panes">
+              <div><p class="sample-label" data-i18n="spoken">What you say</p><p data-spoken data-i18n="initialTranscript">Hi Maya, could you add the updated shipping figures to the Friday handover? Please keep the warehouse totals on a separate tab so the support team can find them quickly.</p></div>
+              <div><p class="sample-label" data-result-label data-i18n="playerTyped">In your app</p><p data-written></p></div>
+            </div>
+            <p class="sr-only" role="status" data-player-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="setup section" id="how" aria-labelledby="setup-title">
+      <div class="wrap">
+        <div class="section-intro"><div><p class="eyebrow"><span class="rule"></span><span data-i18n="how">How it works</span></p><h2 id="setup-title" data-i18n="howTitle">From thought to text.</h2></div></div>
+        <div class="feature-grid">
+          <article><span class="feature-icon"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#key"/></svg></span><h3 data-i18n="step1Title">Choose a speech service</h3><p data-i18n="step1">Add your own Soniox, OpenAI or ElevenLabs API key in Mirza. The service you choose processes your audio and bills your account.</p></article>
+          <article><span class="feature-icon"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#keyboard"/></svg></span><h3 data-i18n="step2Title">Open a text box and speak</h3><p data-i18n="step2">Click where you want to type. Use your desktop shortcut or tap the Mirza bubble on Android and start speaking.</p></article>
+          <article><span class="feature-icon"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#edit"/></svg></span><h3 data-i18n="step3Title">Clean up a draft</h3><p data-i18n="step3">Use AI revision to remove fillers and keep your final correction. A separate voice task can go to Google Tasks and add a timed event to Calendar.</p></article>
+        </div>
+        <div class="desktop-section">
+          <div><h3 data-i18n="desktopTitle">Inside the desktop app</h3><p data-i18n="desktopDetail">Choose your speech model and language hints in Settings. Search and copy earlier dictations in Recent text.</p></div>
+          <figure><a href="./assets/mirza-desktop.webp"><img src="./assets/mirza-desktop.webp" width="880" height="820" loading="lazy" alt="Mirza settings and the speech provider choices" data-i18n-alt="desktopAlt"></a><figcaption data-i18n="desktopCaption">Mirza’s desktop settings on Linux</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div><p class="eyebrow"><span class="rule"></span><span data-i18n="about">About</span></p><h2 id="about-title" data-i18n="aboutTitle">A personal project for writing by voice</h2></div>
+        <div><p data-i18n="nameNote">In Persian, “mirza” was used as a title for scribes and clerks. The name comes from «میرزا بنویس», meaning “Mirza, write this down.”</p>
+          <p data-i18n="why">Mirza started as a personal project to make it easier to get a thought into writing. If you want a cleaner draft, AI revision can tidy it up before it reaches your app.</p>
+          <p data-i18n="openNote">The whole app is MIT-licensed and open source. Mirza has no subscription plan. Use your own API key and pay the provider directly.</p>
+          <!-- acknowledgment --></div>
+      </div>
+    </section>
+    <section class="comparison section" id="comparison" aria-labelledby="comparison-title">
+      <div class="wrap">
+        <div class="compare-block">
+          <h2 id="comparison-title" data-i18n="coverageTitle">Speak in more than one language.</h2>
+          <p class="compare-intro" data-i18n="coverage">Some local models are tuned for English, while multilingual local models can cover many languages. Accuracy varies by model and language. Mirza gives you a choice of cloud services, and Soniox can follow language switches within a sentence.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="comparison-title">
+            <table><thead><tr><th scope="col" data-i18n="provider">Speech provider</th><th scope="col" data-i18n="languages">Language coverage</th><th scope="col" data-i18n="hourly">Approx. USD per audio hour</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="https://docs.soniox.com/stt/concepts/supported-languages">Soniox</a><small>STT v6 Realtime</small></th><td><bdi>60+</bdi></td><td><a href="https://soniox.com/pricing"><bdi>$0.12</bdi></a></td></tr>
+                <tr><th scope="row"><a href="https://elevenlabs.io/docs/overview/models">ElevenLabs</a><small>Scribe v2 Realtime</small></th><td><bdi>90+</bdi></td><td><a href="https://elevenlabs.io/pricing/api"><bdi>$0.22</bdi></a></td></tr>
+                <tr><th scope="row"><a href="https://developers.openai.com/api/docs/models/gpt-live-transcribe">OpenAI</a><small>GPT Live Transcribe</small></th><td data-i18n="multilingual">Multiple language hints</td><td><a href="https://developers.openai.com/api/docs/pricing#transcription-models"><bdi>$1.02</bdi></a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n="priceNote">Public rates checked on November 27, 2026. Model, usage, plan and add-ons can affect your bill.</p>
+        </div>
+        <div class="compare-block">
+          <h2 id="usage-title" data-i18n="usageTitle">What does a month of dictation cost?</h2>
+          <p class="compare-intro" data-i18n="usageIntro">Compare 20 hours in one month with 200 hours at the same pace across ten months. Wispr Flow Pro is billed monthly in this example.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="usage-title">
+            <table><thead><tr><th scope="col" data-i18n="usageService">Service</th><th scope="col" data-i18n="usageHours" data-hours="20">20 hours</th><th scope="col" data-i18n="usagePeriod" data-hours="200" data-months="10">200 hours across 10 months</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="https://soniox.com/pricing">Mirza + Soniox</a></th><td><bdi>$2.40</bdi></td><td><bdi>$24.00</bdi></td></tr>
+                <tr><th scope="row"><a href="https://elevenlabs.io/pricing/api">Mirza + ElevenLabs</a></th><td><bdi>$4.40</bdi></td><td><bdi>$44.00</bdi></td></tr>
+                <tr><th scope="row"><a href="https://developers.openai.com/api/docs/pricing#transcription-models">Mirza + OpenAI</a></th><td><bdi>$20.40</bdi></td><td><bdi>$204.00</bdi></td></tr>
+                <tr><th scope="row"><a href="https://wisprflow.ai/pricing">Wispr Flow Pro</a><small data-i18n="usageWispr">Monthly plan</small></th><td><bdi>$15.00</bdi></td><td><bdi>$150.00</bdi></td></tr>
+                <tr><th scope="row"><a href="https://anoma.ly/hex/">Hex</a><small data-i18n="usageHex">Free, offline</small></th><td><bdi>$0.00</bdi></td><td><bdi>$0.00</bdi></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n="usageNote">USD estimates for standard transcription. Audio mix, provider credits, plans and optional features affect the bill. Hex is free and runs speech models locally.</p>
+        </div>
+        <div class="compare-block">
+          <h2 id="alternatives-title" data-i18n="compareTitle">Choose how your voice is processed.</h2>
+          <p class="compare-intro" data-i18n="compareIntro">Choose local recognition for offline use or a hosted service for the models, languages and billing you prefer.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="alternatives-title">
+            <table class="alternatives"><thead><tr><th scope="col" data-i18n="compare">Compare</th><th scope="col">Mirza</th><th scope="col"><a href="https://anoma.ly/hex/">Hex</a></th><th scope="col"><a href="https://wisprflow.ai/pricing">Wispr Flow</a></th><th scope="col"><a href="https://superwhisper.com/">Superwhisper</a></th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="speech">Speech recognition</th><td data-i18n="yourCloud">Cloud provider of your choice</td><td data-i18n="local">Local models</td><td data-i18n="managed">Managed cloud</td><td data-i18n="hybrid">Local and cloud models</td></tr>
+                <tr><th scope="row" data-i18n="billing">App and usage costs</th><td data-i18n="usage">Free app, provider charges</td><td data-i18n="free">Free app</td><td data-i18n="freePaid">Free and paid plans</td><td data-i18n="freePaid">Free and paid plans</td></tr>
+                <tr><th scope="row" data-i18n="key">Your own speech API key</th><td data-i18n="yes">Yes</td><td data-i18n="notNeeded">Not needed</td><td data-i18n="notNeeded">Not needed</td><td><a href="https://superwhisper.com/models" data-i18n="seePlans">See provider options</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><a href="https://github.com/erfnemati/mirza/blob/develop/docs/marketing-research.md" data-i18n="references">Sources and details</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="downloads section" id="downloads" aria-labelledby="downloads-title">
+      <div class="wrap download-layout">
+        <div><p class="eyebrow"><span class="rule"></span><span data-i18n="downloads">Downloads</span></p><h2 id="downloads-title" data-i18n="downloadsTitle">Get Mirza.</h2><p data-i18n="downloadsIntro">Choose your system and package.</p><a class="release-link" href="https://github.com/erfnemati/mirza/releases/latest" data-i18n="latest">View the latest GitHub release</a><p id="release-note" class="release-note" role="status" data-i18n="fallback">If a link opens GitHub, choose the matching file under Assets.</p></div>
+        <div class="download-list">
+          <details id="windows"><summary><svg class="icon os-icon" aria-hidden="true"><use href="./assets/icons.svg#windows"/></svg><span>Windows<small>Windows 10 / 11 · x64</small></span><svg class="icon disclosure" aria-hidden="true"><use href="./assets/icons.svg#chevron"/></svg></summary>
+            <div class="download-body"><div class="asset-row"><span>Windows x64</span><p><a data-asset="-windows-x64-setup.exe" href="https://github.com/erfnemati/mirza/releases/latest" data-i18n="installer">Installer (.exe)</a><a data-asset="-windows-x64-portable.zip" href="https://github.com/erfnemati/mirza/releases/latest" data-i18n="portable">Portable (.zip)</a></p></div><a class="install-guide" href="https://github.com/erfnemati/mirza/blob/develop/README.md#install" data-i18n="guide">Install guide</a></div>
+          </details>
+          <details id="macos"><summary><svg class="icon os-icon" aria-hidden="true"><use href="./assets/icons.svg#macos"/></svg><span>macOS<small>macOS 11+ · Apple Silicon / Intel</small></span><svg class="icon disclosure" aria-hidden="true"><use href="./assets/icons.svg#chevron"/></svg></summary>
+            <div class="download-body"><div class="asset-row"><span data-i18n="universal">Universal disk image</span><p><a data-asset="-macos-universal.dmg" href="https://github.com/erfnemati/mirza/releases/latest">.dmg</a></p></div><a class="install-guide" href="https://github.com/erfnemati/mirza/blob/develop/README.md#install" data-i18n="guide">Install guide</a></div>
+          </details>
+          <details id="linux"><summary><svg class="icon os-icon" aria-hidden="true"><use href="./assets/icons.svg#linux"/></svg><span>Linux<small data-i18n="linuxDetails">Debian, Fedora and other distributions</small></span><svg class="icon disclosure" aria-hidden="true"><use href="./assets/icons.svg#chevron"/></svg></summary>
+            <div class="download-body">
+              <div class="asset-row"><span>Debian / Ubuntu (.deb)</span><p><a data-asset="_amd64.deb" href="https://github.com/erfnemati/mirza/releases/latest" aria-label="Debian x86_64">x86_64</a><a data-asset="_arm64.deb" href="https://github.com/erfnemati/mirza/releases/latest" aria-label="Debian ARM64">ARM64</a></p></div>
+              <div class="asset-row"><span>Fedora / openSUSE (.rpm)</span><p><a data-asset=".x86_64.rpm" href="https://github.com/erfnemati/mirza/releases/latest" aria-label="RPM x86_64">x86_64</a><a data-asset=".aarch64.rpm" href="https://github.com/erfnemati/mirza/releases/latest" aria-label="RPM ARM64">ARM64</a></p></div>
+              <div class="asset-row"><span data-i18n="otherLinux">Other Linux (.tar.gz)</span><p><a data-asset="-linux-x86_64.tar.gz" href="https://github.com/erfnemati/mirza/releases/latest" aria-label="Tar archive x86_64">x86_64</a><a data-asset="-linux-aarch64.tar.gz" href="https://github.com/erfnemati/mirza/releases/latest" aria-label="Tar archive ARM64">ARM64</a></p></div>
+              <a class="install-guide" href="https://github.com/erfnemati/mirza/blob/develop/README.md#install" data-i18n="guide">Install guide</a>
+            </div>
+          </details>
+          <details id="android"><summary><svg class="icon os-icon" aria-hidden="true"><use href="./assets/icons.svg#android"/></svg><span>Android<small>Android 10+ · APK</small></span><svg class="icon disclosure" aria-hidden="true"><use href="./assets/icons.svg#chevron"/></svg></summary>
+            <div class="download-body"><div class="asset-row"><span data-i18n="androidPackage">Android package</span><p><a data-asset="-android.apk" href="https://github.com/erfnemati/mirza/releases/latest">.apk</a></p></div><a class="install-guide" href="https://github.com/erfnemati/mirza/blob/main/docs/install-android.md" data-i18n="guide">Install guide</a></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="#top"><img src="./assets/mirza.svg" alt="" width="28" height="28">Mirza</a><div><a href="https://github.com/erfnemati/mirza/blob/main/LICENSE" data-i18n="license">MIT license</a><a href="https://github.com/erfnemati/mirza/releases" data-i18n="releaseNotes">Release notes</a><a href="https://github.com/erfnemati/mirza">GitHub</a></div></div></footer>
+</body>
+</html>
