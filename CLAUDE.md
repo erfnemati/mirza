@@ -13,6 +13,8 @@ What comes next is in [docs/roadmap.md](docs/roadmap.md).
 - `crates/hotkey`, `crates/inject`: global shortcuts and typing, per OS.
 - `crates/daemon`: the tray app (`mirza` binary).
 - `crates/panel`: the settings window (Tauri, plain JS in `ui/`). Needs WebKitGTK to build on Linux.
+- `site/`: the product site template, translations, icons and recorded demos. The Python build
+  generates the English home page and one page per language in `target/product-site/`.
 
 ## Build and test
 
@@ -46,6 +48,13 @@ in:
 Shortcuts, typing into desktop windows and the tray still need a real desktop, and the emulator
 says nothing about how the app feels on a real phone: say what was tested where. Desktop builds for manual
 tests come from the Release workflow run by hand (workflow artifacts).
+
+## Product site
+
+Run `python3 scripts/dev/build-product-site.py` and serve `target/product-site/` over HTTP.
+The [Product site workflow](.github/workflows/pages.yml) publishes from `develop` to
+[GitHub Pages](https://erfnemati.github.io/mirza/). See the
+[site review guide](docs/marketing-review.md) and [demo audio guide](docs/marketing-site-voices.md).
 
 ## Rules
 

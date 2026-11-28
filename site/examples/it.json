@@ -1,0 +1,17 @@
+{
+  "voice": "Giulia",
+  "clips": {
+    "dictate": {
+      "spoken": "Ciao Matteo, ho caricato nella cartella condivisa le bozze aggiornate del catalogo e la nuova tabella dei prezzi. Dai un'occhiata alle modifiche prima della riunione di oggi pomeriggio.",
+      "written": "Ciao Matteo, ho caricato nella cartella condivisa le bozze aggiornate del catalogo e la nuova tabella dei prezzi. Dai un'occhiata alle modifiche prima della riunione di oggi pomeriggio."
+    },
+    "revise": {
+      "spoken": "Buongiorno Marco, allora ehm dobbiamo dobbiamo organizzare con cura la documentazione per la verifica di conformità. Invia subito i fascicoli aggiornati a Roberto... ah no, aspetta, meglio mandarli direttamente a Silvia dell'ufficio tecnico. Dobbiamo anche inserire tre... cioè no, esattamente quattro relazioni tecniche sui collaudi dei nuovi macchinari. L'ispezione con i revisori è fissata per giovedì alle undici, quindi tutto il materiale deve essere pronto mercoledì entro le sedici.",
+      "written": "Ti chiedo di organizzare la documentazione per la verifica di conformità e di trasmettere i fascicoli aggiornati direttamente a Silvia dell'ufficio tecnico. Il dossier deve includere quattro relazioni tecniche sui collaudi dei nuovi macchinari. Poiché l'ispezione è fissata per giovedì alle 11:00, tutto il materiale deve pervenire entro mercoledì alle 16:00."
+    },
+    "task": {
+      "spoken": "Ricordami di prenotare la sala riunioni venerdì alle dieci e trenta.",
+      "written": "Prenotare la sala riunioni\nVenerdì, 10:30"
+    }
+  }
+}
