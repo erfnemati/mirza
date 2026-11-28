@@ -17,10 +17,10 @@ Choose your speech provider and use your own API key.
 </p>
 
 <p align="center">
-<img src="docs/media/mirza-recent-text.webp" width="800" alt="Mirza’s Recent text panel with English, Arabic mixed with English, and Spanish sample dictations">
+<img src="docs/media/mirza-speech-settings.webp" width="800" alt="Mirza’s desktop settings on Linux, showing Soniox, ElevenLabs, OpenAI and language hints for English, Arabic and Spanish">
 </p>
 
-<sub>Mirza desktop UI rendered with sample text.</sub>
+<p align="center"><sub>Speech settings in the Linux development build.</sub></p>
 
 Mirza turns a shortcut into a microphone for the app you’re already using.
 Draft an email, reply in chat, or dictate a prompt into your editor. Keep the
@@ -59,16 +59,29 @@ revision. See the [feature and pricing research](docs/marketing-research.md).
 - **Say a task.** Save it to Google Tasks. If it has a clock time, Mirza can
   also create a Google Calendar event. Voice tasks support Undo and Edit, and
   tasks that are ready to send can wait for a connection. [Voice tasks guide](docs/voice-tasks.md)
-- **Find a recent dictation on desktop.** Search text you dictated and copy
-  either the final version or the text before AI revision. Press
-  <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd> in Recent text to jump to search.
+- **Copy a recent dictation on desktop.** Open Recent text in Settings to copy
+  the final version or the text before AI revision.
 - **Dictate from your phone.** Start from a floating Android bubble and set
   gestures for dictation, revision, or voice tasks. [Android guide](docs/install-android.md)
+
+### Desktop preview
+
+The [development branch](https://github.com/erfnemati/mirza/tree/develop) adds a
+dictation practice field in **Shortcuts**. In **Recent text**, you can search
+both the original and revised text with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd>.
+These changes are planned for a future installer.
+
+<p align="center">
+<img src="docs/media/mirza-recent-text.webp" width="800" alt="Mirza’s Recent text search with English, Arabic mixed with English, and Spanish sample dictations">
+</p>
+
+<p align="center"><sub>Recent text in the desktop development build, with sample dictations.</sub></p>
 
 ## Multilingual examples
 
 These are illustrative dictations. Mirza passes the languages you select to the
-provider as hints where the model supports them.
+provider as hints where the model supports them. Hear recorded samples on the
+[product site](https://erfnemati.github.io/mirza/#demo).
 
 | Language | Example |
 | --- | --- |
@@ -149,14 +162,9 @@ Choose a file from the [latest GitHub release](https://github.com/erfnemati/mirz
 3. Open a text box where you want to write. On desktop, press
    <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> to start and again to stop,
    or hold <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd>. Change either in
-  **Shortcuts**, where you can also practice in a text field. On Android, tap
-  the Mirza bubble.
+   **Shortcuts**. On Android, tap the Mirza bubble.
 4. If you want, choose a provider for [AI revision](docs/ai-revision.md) or
    connect Google for [voice tasks](docs/voice-tasks.md).
-
-<p align="center">
-<img src="site/assets/mirza-desktop.webp" width="800" alt="Mirza’s Speech service settings on Linux, with Soniox, ElevenLabs, and OpenAI and language hints">
-</p>
 
 ## Privacy
 
