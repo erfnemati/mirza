@@ -23,6 +23,8 @@ LANGUAGES = {
 LEAF = re.compile(r'(<[a-z][\w-]*\b[^>]*\sdata-i18n="([\w]+)"[^>]*>)([^<]*)(</[a-z][\w-]*>)')
 RUNTIME_KEYS = {"get", "getFor", "latestVersion", "fallback"}
 DIGITS = {"fa": "۰۱۲۳۴۵۶۷۸۹", "ar": "٠١٢٣٤٥٦٧٨٩"}
+# style.css draws the italic serif only in Latin and Cyrillic headings.
+NO_SERIF = {"ar", "fa", "hi", "ja", "ko", "zh"}
 
 
 def replace_one(page, marker, value):
@@ -47,13 +49,19 @@ def menu(locale, label, prefix):
 
 
 def render(template, locale, dictionary, sample):
+    """`sample` is the locale's dictation clip: what is said and what gets typed."""
     direction = "rtl" if locale in ("ar", "fa") else "ltr"
     prefix = "./" if locale == "en" else "../"
     url = PUBLIC_URL + ("" if locale == "en" else locale + "/")
     page = replace_one(template, '<html lang="en">', f'<html lang="{locale}" dir="{direction}">')
     page = re.sub(r'((?:href|src)=")\./', lambda m: m[1] + prefix, page)
+    if locale in NO_SERIF:
+        serif = f'<link rel="preload" href="{prefix}assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>'
+        vazirmatn = serif.replace("instrument-serif-italic", "vazirmatn-arabic")
+        page = replace_one(page, serif, vazirmatn if direction == "rtl" else "")
+    page = replace_one(page, "<p data-written></p>", f'<p data-written>{html.escape(sample["written"])}</p>')
 
-    values = dict(dictionary, initialTranscript=sample)
+    values = dict(dictionary, initialTranscript=sample["spoken"])
     local_digits = str.maketrans("0123456789", DIGITS.get(locale, "0123456789"))
 
     def localize(match):
@@ -106,8 +114,13 @@ def main():
     for locale in LANGUAGES:
         dictionary = json.loads((SOURCE / "i18n" / f"{locale}.json").read_text(encoding="utf-8"))
         example = json.loads((SOURCE / "examples" / f"{locale}.json").read_text(encoding="utf-8"))
-        pages[locale] = render(template, locale, dictionary, example["clips"]["dictate"]["spoken"])
-    shutil.copytree(SOURCE, target, dirs_exist_ok=True, ignore=lambda path, names: (
+        pages[locale] = render(template, locale, dictionary, example["clips"]["dictate"])
+    # Start clean, so files removed from site/ don't linger in a local preview.
+    if target.exists():
+        if any(target.iterdir()) and not (target / "sitemap.xml").is_file():
+            parser.error(f"{target} isn't empty and isn't an earlier site build.")
+        shutil.rmtree(target)
+    shutil.copytree(SOURCE, target, ignore=lambda path, names: (
         {"index.html", "i18n"} if Path(path) == SOURCE else set()
     ))
     for locale, content in pages.items():

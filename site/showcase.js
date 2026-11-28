@@ -33,20 +33,20 @@
     error: "playerError",
   };
 
-  function transcript(selector) {
+  function transcript(selector, empty) {
     const element = showcase.querySelector(selector);
     const visual = document.createElement("span");
     visual.setAttribute("aria-hidden", "true");
     const accessible = document.createElement("span");
     accessible.className = "sr-only";
-    const initial = element.textContent;
+    const initial = empty ? "" : element.textContent;
     visual.textContent = initial;
     accessible.textContent = initial;
     element.replaceChildren(visual, accessible);
     return { element, visual, accessible };
   }
   const spoken = transcript("[data-spoken]");
-  const written = transcript("[data-written]");
+  const written = transcript("[data-written]", true);
 
   const locale = document.documentElement.lang;
   let examples;
@@ -112,7 +112,7 @@
   }
 
   function render() {
-    if (!clip) return;
+    if (!clip) return 1;
     const elapsed = state === "ended" ? timings?.duration || 0 : Math.round((media?.currentTime || 0) * 1000);
     const active = state === "playing" || state === "paused";
     const animate = active && !reducedMotion.matches;
@@ -150,11 +150,11 @@
         mark.classList.toggle("crest", i === bar && active);
       });
     }
+    return resultProgress;
   }
 
   function tick() {
-    render();
-    const finishing = finalStarted !== undefined && performance.now() - finalStarted < 520;
+    const finishing = render() < 1;
     if ((state === "playing" || finishing) && !reducedMotion.matches) frame = requestAnimationFrame(tick);
   }
 
@@ -274,10 +274,12 @@
     button.addEventListener("click", () => selectClip(button.dataset.clip));
   }
   transport.hidden = false;
-  reducedMotion.addEventListener("change", () => {
+  const motionChanged = () => {
     if (frame) cancelAnimationFrame(frame);
     tick();
-  });
+  };
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", motionChanged);
+  else reducedMotion.addListener(motionChanged);
   document.addEventListener("visibilitychange", () => { if (document.hidden) media?.pause(); });
   window.addEventListener("pagehide", () => media?.pause());
   loadExamples();
