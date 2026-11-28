@@ -51,6 +51,10 @@ Shortcuts, typing into desktop windows and the tray still need a real desktop, a
 says nothing about how the app feels on a real phone: say what was tested where. Desktop builds for manual
 tests come from the Release workflow run by hand (workflow artifacts).
 
+The settings window UI (`crates/panel/ui`, plain JS) also runs in a browser: serve a copy with a stub
+`window.__TAURI__` whose `invoke` answers `load` (a default `Config` as JSON), `snapshot` and
+`tasks_state`. There is no mock in the repo; Chromium for Playwright is in `~/.cache/ms-playwright`.
+
 ## Product site
 
 Run `python3 scripts/dev/build-product-site.py` and serve `target/product-site/` over HTTP.
