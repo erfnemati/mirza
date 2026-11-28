@@ -4,7 +4,7 @@
 const { invoke } = window.__TAURI__.core;
 
 const PROVIDERS = [
-  { id: "soniox", name: "Soniox", blurb: "Real-time, strong in Persian", env: "SONIOX_API_KEY", strict: true,
+  { id: "soniox", name: "Soniox", blurb: "Multilingual streaming", env: "SONIOX_API_KEY", strict: true,
     keyUrl: "https://console.soniox.com", usageUrl: "https://console.soniox.com" },
   { id: "elevenlabs", name: "ElevenLabs", blurb: "Scribe v2 real-time", env: "ELEVENLABS_API_KEY", strict: true,
     keyUrl: "https://elevenlabs.io/app/settings/api-keys", usageUrl: "https://elevenlabs.io/app/usage" },
@@ -101,6 +101,8 @@ const state = {
   signIn: null, // {url} while waiting for Google
   signInNote: "",
   changingClient: false,
+  historyQuery: "",
+  practiceText: "",
 };
 
 const provider = () => PROVIDERS.find((p) => p.id === state.cfg.active_provider) || PROVIDERS[0];
@@ -160,7 +162,7 @@ function renderNav() {
         {
           class: "nav-item",
           type: "button",
-          attrs: { "aria-current": state.section === s.id ? "page" : null },
+          attrs: { "aria-current": state.section === s.id ? "page" : null, "aria-label": s.label },
           onclick: () => go(s.id),
         },
         icon(s.icon),
@@ -176,6 +178,8 @@ function go(section) {
   state.section = section;
   state.editingKey = false;
   state.editingBalance = false;
+  if (section !== "history") state.historyQuery = "";
+  if (section !== "shortcuts") state.practiceText = "";
   try {
     localStorage.setItem("mirza.section", section);
   } catch {}
@@ -484,11 +488,29 @@ function pageShortcuts() {
       )
     : h("p", { class: "hint", textContent: "Tip: a single key works too, like Right Ctrl. Using it with other keys (Right Ctrl+C) won't trigger Mirza." });
 
+  const toggle = bound.get("dictate-toggle") || find(SHORTCUTS[0])?.keys;
+  const hold = bound.get("dictate-hold") || find(SHORTCUTS[1])?.keys;
+  const practice = h("textarea", {
+    class: "input practice-input", rows: 3, value: state.practiceText,
+    placeholder: "Try saying: Please send me the report before Friday.",
+    attrs: { "aria-label": "Dictation practice", dir: "auto" },
+    oninput: (event) => { state.practiceText = event.currentTarget.value; },
+  });
+  const practiceGroup = toggle || hold ? group(row({
+    label: "Try your shortcut",
+    desc: toggle
+      ? h("span", {}, "Click the field, press ", kbds(toggle), ", speak, then press it again to stop.")
+      : h("span", {}, "Click the field, hold ", kbds(hold), " to speak, then let go."),
+    stack: true,
+    control: practice,
+  })) : null;
+
   return [
     pageHead("Shortcuts", "Use these anywhere, even while this window is closed. Click a shortcut, then press the new keys."),
     !list.some((x) => x.action === "dictate" && x.keys) ? notice("Set a key for dictation: click “Set shortcut” and press the keys you want.") : null,
-    h("div", { class: "group" }, rows[0], h("div", {}, rows[1], holdSub), ...rows.slice(2, 4)),
-    h("div", { class: "group" }, ...rows.slice(4, 6)),
+    h("div", { class: "group" }, rows[0], h("div", {}, rows[1], holdSub)),
+    practiceGroup,
+    h("div", { class: "group" }, ...rows.slice(2, 6)),
     h("div", { class: "group" }, ...rows.slice(6)),
     note,
   ];
@@ -1470,40 +1492,58 @@ function pageHistory() {
   const clear = button("Clear", async () => {
     const r = await call("send", { request: { cmd: "clear_history" } });
     if (!r.ok) return toast(r.message, true);
+    state.historyQuery = "";
     await poll();
     renderPage();
     toast("Recent text cleared");
   }, { size: "sm", iconName: "trash", variant: "danger" });
+
+  const copy = (text, title) => button("", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("Copied");
+    } catch {
+      toast("Couldn't copy. Select the text and copy it manually.", true);
+    }
+  }, { variant: "ghost", size: "icon", iconName: "copy", title });
+  const transcript = (text, title) => h("div", { class: "transcript" },
+    h("p", { textContent: text, attrs: { dir: "auto" } }), copy(text, title));
+  const entries = items.map((item) => h("div", { class: "history-entry" },
+    transcript(item.text, "Copy text"),
+    item.raw ? h("details", { class: "history-original" },
+      h("summary", {}, "Before AI revision"), transcript(item.raw, "Copy original text")) : null,
+  ));
+  const empty = h("div", { class: "empty-state", textContent: "No matching dictation." });
+  const count = h("span", { class: "history-count", attrs: { role: "status" } });
+  const search = h("input", {
+    id: "history-search", class: "input", type: "search", value: state.historyQuery,
+    placeholder: "Search recent text…", autocomplete: "off", spellcheck: false,
+    attrs: { "aria-label": "Search recent text", dir: "auto" },
+    oninput: () => {
+      state.historyQuery = search.value;
+      filter();
+    },
+  });
+  const normalize = (text) => text.normalize("NFC").toLowerCase();
+  function filter() {
+    const query = normalize(state.historyQuery.trim());
+    let visible = 0;
+    items.forEach(({ text, raw }, i) => {
+      const matches = normalize(text).includes(query) || normalize(raw).includes(query);
+      entries[i].hidden = !matches;
+      if (matches) visible++;
+    });
+    empty.hidden = visible > 0;
+    count.textContent = query ? `${visible} of ${items.length}` : `${items.length} ${items.length === 1 ? "entry" : "entries"}`;
+  }
+  filter();
+
   return [
-    pageHead("Recent text", "The last things you dictated, in case something didn't get typed. Kept in memory only, never saved to disk.", items.length ? clear : null),
-    items.length
-      ? h(
-          "div",
-          { class: "transcripts" },
-          ...items.map((t) => {
-            const copy = (text, title) =>
-              button("", async () => {
-                await navigator.clipboard.writeText(text);
-                toast("Copied");
-              }, { variant: "ghost", size: "icon", iconName: "copy", title });
-            const before = t.raw
-              ? h(
-                  "details",
-                  { class: "hint" },
-                  h("summary", { textContent: "Before AI revision" }),
-                  h("div", { class: "transcript" }, h("p", { textContent: t.raw, attrs: { dir: "auto" } }), copy(t.raw, "Copy the original")),
-                )
-              : null;
-            return h(
-              "div",
-              {},
-              h("div", { class: "transcript" }, h("p", { textContent: t.text, attrs: { dir: "auto" } }), copy(t.text, "Copy")),
-              before,
-            );
-          }),
-        )
-      : h("div", { class: "empty-state", textContent: "Nothing yet. What you dictate shows up here." }),
-    h("div", { style: "height:16px" }),
+    pageHead("Recent text", "Find and copy your last dictations. They stay in memory until Mirza closes.", items.length ? clear : null),
+    items.length ? h("div", { class: "history-tools" },
+      h("div", { class: "history-search" }, icon("search"), search), count) : null,
+    h("div", { class: "transcripts" }, ...(items.length ? [...entries, empty]
+      : [h("div", { class: "empty-state", textContent: "Nothing yet. What you dictate shows up here." })])),
     group(
       row({
         label: "How many to keep",
@@ -1513,6 +1553,17 @@ function pageHistory() {
     ),
   ];
 }
+
+document.addEventListener("keydown", (event) => {
+  if (state.section !== "history" || event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey || event.key.toLowerCase() !== "f") return;
+  const mac = state.platform === "macos";
+  if (event.metaKey !== mac || event.ctrlKey === mac) return;
+  const search = document.getElementById("history-search");
+  if (!search) return;
+  event.preventDefault();
+  search.focus();
+  search.select();
+});
 
 // ---- General -------------------------------------------------------------------------
 
@@ -1617,11 +1668,13 @@ async function poll() {
   }
   const key = JSON.stringify(state.snap);
   if (key === lastSnap) return;
-  lastSnap = key;
-  renderNav();
   // Refresh the page when its live data changed, unless the user is busy with it.
   const busy = document.querySelector("#content :focus, .recorder.recording, .menu");
-  if (!busy && state.cfg) renderPage();
+  if (!busy && state.cfg) {
+    lastSnap = key;
+    renderNav();
+    renderPage();
+  }
 }
 
 (async function main() {
