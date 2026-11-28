@@ -162,7 +162,7 @@ function renderNav() {
         {
           class: "nav-item",
           type: "button",
-          attrs: { "aria-current": state.section === s.id ? "page" : null, "aria-label": s.label },
+          attrs: { "aria-current": state.section === s.id ? "page" : null, "aria-label": attention[s.id] ? `${s.label}, needs attention` : s.label },
           onclick: () => go(s.id),
         },
         icon(s.icon),
@@ -249,7 +249,10 @@ function globalNotices() {
   return out;
 }
 
+let pageStale = false; // live data changed while the page was busy, so redraw it later
+
 function renderPage() {
+  pageStale = false;
   const content = document.getElementById("content");
   const page = h("div", { class: "page" });
   const build = { provider: pageProvider, shortcuts: pageShortcuts, revision: pageRevision, tasks: pageTasks, typing: pageTyping, listening: pageListening, usage: pageUsage, history: pageHistory, general: pageGeneral }[state.section];
@@ -1667,14 +1670,16 @@ async function poll() {
     if (JSON.stringify(state.tasks) !== before) lastSnap = "";
   }
   const key = JSON.stringify(state.snap);
-  if (key === lastSnap) return;
-  // Refresh the page when its live data changed, unless the user is busy with it.
-  const busy = document.querySelector("#content :focus, .recorder.recording, .menu");
-  if (!busy && state.cfg) {
+  if (key !== lastSnap) {
     lastSnap = key;
-    renderNav();
-    renderPage();
+    pageStale = true;
+    if (state.cfg) renderNav();
   }
+  // Refresh the page when its live data changed, unless the user is busy with it. The nav
+  // above stays current either way, and a page skipped while busy is redrawn afterwards.
+  if (!pageStale || !state.cfg) return;
+  const busy = document.querySelector("#content :focus, .recorder.recording, .menu");
+  if (!busy) renderPage();
 }
 
 (async function main() {
