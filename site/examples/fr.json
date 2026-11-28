@@ -1,0 +1,17 @@
+{
+  "voice": "Manon",
+  "clips": {
+    "dictate": {
+      "spoken": "Bonjour Camille, j'ai déposé les diapositives de la présentation client et le devis révisé dans le dossier partagé. Peux-tu vérifier les chiffres avant notre point de quinze heures ?",
+      "written": "Bonjour Camille, j'ai déposé les diapositives de la présentation client et le devis révisé dans le dossier partagé. Peux-tu vérifier les chiffres avant notre point de 15h00 ?"
+    },
+    "revise": {
+      "spoken": "Bonjour Stéphane, bon alors euh il faut il faut absolument finaliser le compte rendu pour la réunion de direction. Envoie le document révisé à Julien... ah non, attends, plutôt directement à Valérie au service comptabilité. On doit aussi ajouter trois... enfin non, exactement quatre annexes pour bien détailler le budget prévisionnel. La séance a lieu jeudi à quatorze heures, donc le dossier complet doit impérativement partir mercredi avant dix-sept heures.",
+      "written": "Merci de finaliser le compte rendu pour la réunion de direction et d'envoyer le document révisé directement à Valérie au service comptabilité. Le dossier doit inclure quatre annexes détaillant le budget prévisionnel. Comme la séance est prévue jeudi à 14h00, l'ensemble doit impérativement être transmis mercredi avant 17h00."
+    },
+    "task": {
+      "spoken": "Rappelle-moi de réserver la salle de formation mardi à dix heures quinze.",
+      "written": "Réserver la salle de formation\nMardi, 10h15"
+    }
+  }
+}

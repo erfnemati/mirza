@@ -1,0 +1,17 @@
+{
+  "voice": "Bayu",
+  "clips": {
+    "dictate": {
+      "spoken": "Pak Budi, draf perjanjian kerja sama vendor untuk migrasi peladen sudah selesai saya periksa dan berkasnya telah saya unggah ke folder bersama. Mohon dicek kembali sebelum rapat evaluasi besok.",
+      "written": "Pak Budi, draf perjanjian kerja sama vendor untuk migrasi peladen sudah selesai saya periksa dan berkasnya telah saya unggah ke folder bersama. Mohon dicek kembali sebelum rapat evaluasi besok."
+    },
+    "revise": {
+      "spoken": "Em tolong kabari tim bahwa kita harus... kita harus segera menyelesaikan tinjauan anggaran pemasaran kuartal ketiga. Drafnya tolong kirim ke Rian... eh bukan Rian, langsung kirim ke Bu Dewi di bagian keuangan. Pastikan mencakup tiga bab laporan... eh maksud saya empat bab lengkap dengan rincian biaya operasional. Minta tanggapannya paling lambat hari Kamis pukul sepuluh pagi... eh tunggu dulu, karena ada rapat pimpinan, jadwalkan batas akhirnya hari Kamis pukul dua siang.",
+      "written": "Selamat siang Bu Dewi, berikut kami sampaikan draf tinjauan anggaran pemasaran kuartal ketiga yang mencakup empat bab lengkap beserta rincian biaya operasional. Mohon kesediaan Ibu untuk meninjau dokumen tersebut dan memberikan tanggapan paling lambat hari Kamis pukul 14.00, mengingat adanya penyesuaian jadwal rapat pimpinan. Terima kasih."
+    },
+    "task": {
+      "spoken": "Ingatkan saya untuk menghadiri rapat koordinasi logistik cabang pada hari Rabu pukul sembilan lewat tiga puluh pagi",
+      "written": "Rapat koordinasi logistik cabang\nRabu 09.30"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "voice": "Daniel",
+  "clips": {
+    "dictate": {
+      "spoken": "Hoi Sander, ik heb de conceptversie van het kwartaaloverzicht voor de klantenservice zojuist klaargezet in SharePoint. Zou jij voor onze afstemming van morgenmiddag alvast naar de belangrijkste kerncijfers kunnen kijken?",
+      "written": "Hoi Sander, ik heb de conceptversie van het kwartaaloverzicht voor de klantenservice zojuist klaargezet in SharePoint. Zou jij voor onze afstemming van morgenmiddag alvast naar de belangrijkste kerncijfers kunnen kijken?"
+    },
+    "revise": {
+      "spoken": "Nou we moeten... we moeten het dossier voor de interne privacy-audit vandaag echt afronden. Wil je het concept sturen naar Jasper... eh nee toch niet naar Jasper, stuur het direct door naar Anouk van compliance. Zorg dat de eerste drie bijlagen... nou wacht, alle vijf de uitgewerkte risicoanalyses erbij zitten. Vraag haar om feedback voor vrijdagochtend om elf uur... eh even kijken, vrijdagochtend zit ze in een workshop, maak er uiterlijk vrijdagmiddag om drie uur van.",
+      "written": "Beste Anouk, hierbij stuur ik je het dossier voor de interne privacy-audit ter beoordeling, inclusief alle vijf de uitgewerkte risicoanalyses als bijlage. Zou je je inhoudelijke feedback uiterlijk vrijdagmiddag om 15:00 uur met ons willen delen in verband met de verdere planning? Alvast hartelijk dank voor je tijd."
+    },
+    "task": {
+      "spoken": "Herinner me eraan om donderdagmiddag om kwart over twee deel te nemen aan het overleg over het leverancierscontract",
+      "written": "Overleg leverancierscontract\nDonderdag 14:15"
+    }
+  }
+}
