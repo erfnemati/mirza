@@ -20,7 +20,7 @@ No subscription. You bring your own speech API key, from about $0.12 per hour of
 <img src="docs/media/mirza-speech-settings.webp" width="800" alt="Mirza’s desktop settings on Linux, showing Soniox, ElevenLabs, OpenAI and language hints for English, Arabic and Spanish">
 </p>
 
-<p align="center"><sub>Speech settings in the Linux development build.</sub></p>
+<p align="center"><sub>Speech settings on Linux.</sub></p>
 
 - **Works where you already write:** chats, email, documents, code editors and AI prompts.
 - **Mixed languages:** Persian and English in one sentence, with proper Persian letters and half-spaces.
@@ -58,25 +58,18 @@ With thanks to [Ali Omidvar](https://github.com/aliomidvarrr).
 - **Say a task.** Save it to Google Tasks. If it has a clock time, Mirza can
   also create a Google Calendar event. Voice tasks support Undo and Edit, and
   tasks that are ready to send can wait for a connection. [Voice tasks guide](docs/voice-tasks.md)
-- **Copy a recent dictation on desktop.** Open Recent text in Settings to copy
-  the final version or the text before AI revision.
+- **Copy a recent dictation on desktop.** Open Recent text in Settings to search
+  and copy the final version or the text before AI revision.
+- **Check the connection.** **Test connection** in General shows whether the speech
+  service answers, through your proxy or VPN or directly.
 - **Dictate from your phone.** Start from a floating Android bubble and set
   gestures for dictation, revision, or voice tasks. [Android guide](docs/install-android.md)
-
-### Desktop preview
-
-The [development branch](https://github.com/erfnemati/mirza/tree/develop) adds a
-dictation practice field in **Shortcuts**. In **Recent text**, you can search
-both the original and revised text with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd>.
-**General** also gets a
-**Test connection** button, on Android too.
-These changes are planned for a future installer.
 
 <p align="center">
 <img src="docs/media/mirza-recent-text.webp" width="800" alt="Mirza’s Recent text search with English, Arabic mixed with English, and Spanish sample dictations">
 </p>
 
-<p align="center"><sub>Recent text in the desktop development build, with sample dictations.</sub></p>
+<p align="center"><sub>Recent text on desktop, with sample dictations.</sub></p>
 
 ## Multilingual examples
 
