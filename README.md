@@ -2,17 +2,17 @@
 
 <h1 align="center">Mirza</h1>
 
-<p align="center"><strong>Speak. Mirza types into any text box.</strong></p>
+<p align="center"><strong>Stop typing. Speak into any text box.</strong></p>
 
 <p align="center">
-Open-source voice typing for Windows, macOS, Linux, and Android.<br>
-Choose your speech provider and use your own API key.
+Free, open-source voice typing for Windows, macOS, Linux and Android.<br>
+No subscription. You bring your own speech API key, from about $0.12 per hour of audio.
 </p>
 
 <p align="center">
 <a href="https://github.com/erfnemati/mirza/releases/latest"><strong>Download Mirza</strong></a>
 · <a href="#quick-start">Quick start</a>
-· <a href="#what-speech-recognition-costs">API pricing</a>
+· <a href="#what-speech-recognition-costs">What it costs</a>
 · <a href="https://erfnemati.github.io/mirza/">Product site</a>
 </p>
 
@@ -21,6 +21,12 @@ Choose your speech provider and use your own API key.
 </p>
 
 <p align="center"><sub>Speech settings in the Linux development build.</sub></p>
+
+- **Works where you already write:** chats, email, documents, code editors and AI prompts.
+- **Mixed languages:** Persian and English in one sentence, with proper Persian letters and half-spaces.
+- **You pay only for what you say:** 20 hours of audio is about $2.40 with Soniox.
+  ElevenLabs has a [free plan](https://elevenlabs.io/pricing/api) with 2.5 hours of live transcription.
+- **No middleman:** no Mirza account or server. Your key stays on your device.
 
 Mirza turns a shortcut into a microphone for the app you’re already using.
 Draft an email, reply in chat, or dictate a prompt into your editor. Keep the
@@ -69,6 +75,8 @@ revision. See the [feature and pricing research](docs/marketing-research.md).
 The [development branch](https://github.com/erfnemati/mirza/tree/develop) adds a
 dictation practice field in **Shortcuts**. In **Recent text**, you can search
 both the original and revised text with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd>.
+**General** also gets a
+**Test connection** button, on Android too.
 These changes are planned for a future installer.
 
 <p align="center">
@@ -101,13 +109,17 @@ models can perform differently across languages.
 
 Mirza is MIT licensed and has no app subscription. You need an API key from
 one of these speech providers and the provider bills your account. These are
-public USD rates or estimates per hour of audio as of **November 27, 2026**.
+public USD rates or estimates per hour of audio as of **December 22, 2026**.
 
 | Provider | Default model | Approx. USD / audio hour |
 | --- | --- | ---: |
 | [Soniox](https://soniox.com/pricing) | STT v6 Realtime (`stt-rt-v6`) | $0.12 |
 | [ElevenLabs](https://elevenlabs.io/pricing/api) | Scribe v2 Realtime (`scribe_v2_realtime`) | $0.22 |
 | [OpenAI](https://developers.openai.com/api/docs/pricing#transcription-models) | GPT Live Transcribe (`gpt-live-transcribe`) | $1.02 |
+
+**Trying it for free:** ElevenLabs' free plan includes 2.5 hours of live
+transcription. Soniox is the cheapest of the three but no longer gives free API
+credit. OpenAI's API is pay-as-you-go.
 
 Soniox bills for tokens. Actual costs vary with the provider, model, plan,
 and options such as custom terms. Optional AI revision and voice tasks may
@@ -158,7 +170,8 @@ Choose a file from the [latest GitHub release](https://github.com/erfnemati/mirz
 1. Open **Mirza** and choose **Speech service** in Settings.
 2. Add a key from [Soniox](https://console.soniox.com),
    [OpenAI](https://platform.openai.com/api-keys), or
-   [ElevenLabs](https://elevenlabs.io/app/settings/api-keys).
+   [ElevenLabs](https://elevenlabs.io/app/settings/api-keys). Then choose that
+   service in the same screen.
 3. Open a text box where you want to write. On desktop, press
    <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> to start and again to stop,
    or hold <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd>. Change either in
@@ -178,7 +191,8 @@ Choose a file from the [latest GitHub release](https://github.com/erfnemati/mirz
   and can be disabled. The voice task queue and recent task data are saved on
   the device so tasks can be retried, edited, or undone.
 - **Network settings:** Mirza supports HTTP and SOCKS5 proxies. Windows and
-  macOS can use the system proxy when you leave the override empty.
+  macOS can use the system proxy when you leave the override empty. With a VPN
+  app on your phone, such as v2rayNG, leave Mirza's proxy empty.
 
 ## Build from source
 
