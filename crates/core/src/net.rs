@@ -8,11 +8,12 @@ use tokio::net::TcpStream;
 use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::http::{HeaderName, HeaderValue};
 use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
-use url::Url;
+pub use url::Url;
 
 pub type Ws = WebSocketStream<MaybeTlsStream<TcpStream>>;
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+const RETRY_AFTER: Duration = Duration::from_millis(800);
 
 #[derive(Debug, thiserror::Error)]
 pub enum NetError {
@@ -20,6 +21,9 @@ pub enum NetError {
     BadProxy(String),
     #[error("proxy: {0}")]
     Proxy(String),
+    /// Nothing answers at the proxy's own address: the proxy app is off, or the port is wrong.
+    #[error("couldn't reach the proxy at {proxy}: {reason}")]
+    ProxyDown { proxy: String, reason: String },
     #[error("{0}")]
     Io(#[from] std::io::Error),
     #[error("{0}")]
@@ -46,12 +50,41 @@ pub fn resolve_proxy(setting: &str) -> Result<Option<Url>, NetError> {
         }
         s => s.to_owned(),
     };
+    if !raw.contains("://") {
+        return Err(NetError::BadProxy(format!("write it like socks5://{raw} or http://{raw}")));
+    }
     let url = Url::parse(&raw).map_err(|e| NetError::BadProxy(e.to_string()))?;
     match url.scheme() {
         "http" | "socks5" | "socks5h" if url.host_str().is_some() => Ok(Some(url)),
         "http" | "socks5" | "socks5h" => Err(NetError::BadProxy("the proxy URL has no host".into())),
         s => Err(NetError::BadProxy(format!("unsupported proxy scheme {s:?} (use http or socks5)"))),
     }
+}
+
+/// Like [`resolve_proxy`], for a phone: while a VPN carries the app's traffic, a proxy on the
+/// phone itself that isn't listening is left out. VPN apps such as v2rayNG offer both, and the
+/// local port can be off or changed while the VPN works.
+pub fn resolve_proxy_with_vpn(setting: &str, vpn: bool) -> Result<Option<Url>, NetError> {
+    Ok(resolve_proxy(setting)?.filter(|p| !(vpn && local_proxy_down(p))))
+}
+
+/// A proxy on this machine with nothing listening on its port.
+fn local_proxy_down(proxy: &Url) -> bool {
+    let host = proxy.host_str().unwrap_or_default().trim_matches(['[', ']']);
+    let loopback = host == "localhost" || host.parse::<std::net::IpAddr>().is_ok_and(|ip| ip.is_loopback());
+    if !loopback {
+        return false;
+    }
+    let port = proxy_port(proxy);
+    let Ok(mut addrs) = std::net::ToSocketAddrs::to_socket_addrs(&(host, port)) else {
+        return false;
+    };
+    // A refused connection to this machine comes back at once.
+    !addrs.any(|a| std::net::TcpStream::connect_timeout(&a, Duration::from_millis(500)).is_ok())
+}
+
+fn proxy_port(proxy: &Url) -> u16 {
+    proxy.port().unwrap_or(if proxy.scheme() == "http" { 8080 } else { 1080 })
 }
 
 /// A proxy for showing to the user: scheme, host and port, without the
@@ -181,7 +214,14 @@ pub async fn connect_ws(url: &str, headers: &[(&str, &str)], proxy: Option<&Url>
     let host = req.uri().host().unwrap_or_default().to_owned();
     let port = req.uri().port_u16().unwrap_or(if req.uri().scheme_str() == Some("ws") { 80 } else { 443 });
     let fut = async {
-        let tcp = tcp_to(&host, port, proxy).await?;
+        // A proxy app that is restarting (a network change, a server switch) is back in a moment.
+        let tcp = match tcp_to(&host, port, proxy).await {
+            Err(NetError::ProxyDown { .. } | NetError::Proxy(_)) => {
+                tokio::time::sleep(RETRY_AFTER).await;
+                tcp_to(&host, port, proxy).await?
+            }
+            tcp => tcp?,
+        };
         tcp.set_nodelay(true)?;
         let (ws, _) = tokio_tungstenite::client_async_tls_with_config(req, tcp, None, None).await?;
         Ok(ws)
@@ -197,9 +237,13 @@ pub async fn tcp_to(host: &str, port: u16, proxy: Option<&Url>) -> Result<TcpStr
     let phost = p.host_str().unwrap_or_default();
     let user = percent_decode(p.username());
     let pass = p.password().map(percent_decode);
+    // The connection to the proxy itself comes first, so a proxy that's off is told apart from
+    // one that answers and fails.
+    let mut s = TcpStream::connect((phost.trim_matches(['[', ']']), proxy_port(p)))
+        .await
+        .map_err(|e| NetError::ProxyDown { proxy: proxy_label(p), reason: e.to_string() })?;
     match p.scheme() {
         "http" => {
-            let mut s = TcpStream::connect((phost, p.port().unwrap_or(8080))).await?;
             let mut req = format!("CONNECT {host}:{port} HTTP/1.1\r\nHost: {host}:{port}\r\n");
             if !user.is_empty() {
                 let token = base64::engine::general_purpose::STANDARD
@@ -217,12 +261,11 @@ pub async fn tcp_to(host: &str, port: u16, proxy: Option<&Url>) -> Result<TcpStr
             Ok(s)
         }
         _ => {
-            let addr = (phost, p.port().unwrap_or(1080));
             let s = if user.is_empty() {
-                tokio_socks::tcp::Socks5Stream::connect(addr, (host, port)).await
+                tokio_socks::tcp::Socks5Stream::connect_with_socket(s, (host, port)).await
             } else {
-                tokio_socks::tcp::Socks5Stream::connect_with_password(
-                    addr,
+                tokio_socks::tcp::Socks5Stream::connect_with_password_and_socket(
+                    s,
                     (host, port),
                     &user,
                     pass.as_deref().unwrap_or_default(),
@@ -272,6 +315,30 @@ fn percent_decode(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_dead_local_proxy_is_left_out_only_on_a_vpn() {
+        // A port that was free a moment ago.
+        let port = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+        let setting = format!("socks5://127.0.0.1:{port}");
+        assert!(resolve_proxy_with_vpn(&setting, true).unwrap().is_none());
+        assert!(resolve_proxy_with_vpn(&setting, false).unwrap().is_some());
+        // A proxy on another machine is never skipped.
+        assert!(resolve_proxy_with_vpn("socks5://192.0.2.1:1080", true).unwrap().is_some());
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let live = format!("socks5://{}", listener.local_addr().unwrap());
+        assert!(resolve_proxy_with_vpn(&live, true).unwrap().is_some());
+    }
+
+    #[tokio::test]
+    async fn says_when_nothing_listens_at_the_proxy() {
+        let port = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+        let proxy = Url::parse(&format!("socks5://127.0.0.1:{port}")).unwrap();
+        let err = tcp_to("example.com", 443, Some(&proxy)).await.unwrap_err();
+        assert!(matches!(err, NetError::ProxyDown { .. }), "{err}");
+        let err = resolve_proxy("127.0.0.1:10808").unwrap_err().to_string();
+        assert!(err.contains("socks5://127.0.0.1:10808"), "{err}");
+    }
 
     #[test]
     fn proxy_setting() {

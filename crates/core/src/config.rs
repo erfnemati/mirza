@@ -233,8 +233,8 @@ impl Default for Providers {
     fn default() -> Self {
         Self {
             soniox: Provider::new("stt-rt-v6", 0.002),
-            elevenlabs: Provider::new("scribe_v2_realtime", 0.0065),
-            openai: Provider::new("gpt-live-transcribe", 0.006),
+            elevenlabs: Provider::new("scribe_v2_realtime", 0.0037),
+            openai: Provider::new("gpt-live-transcribe", 0.017),
         }
     }
 }

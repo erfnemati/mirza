@@ -7,6 +7,7 @@
 //! `android/build-rust.sh`; nothing here is Android-specific, so the crate
 //! builds and its tests run on the desktop too.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
@@ -162,6 +163,8 @@ pub struct MirzaCore {
     store: settings::Store,
     config: Mutex<MobileConfig>,
     problem: Option<String>,
+    /// Whether a VPN carries the app's traffic; see [`MirzaCore::set_vpn`].
+    vpn: AtomicBool,
 }
 
 /// A newer release than this app.
@@ -208,7 +211,7 @@ impl MirzaCore {
     pub fn new(dir: String) -> Arc<Self> {
         let store = settings::Store::new(dir);
         let (config, problem) = store.load();
-        Arc::new(Self { store, config: Mutex::new(config), problem })
+        Arc::new(Self { store, config: Mutex::new(config), problem, vpn: AtomicBool::new(false) })
     }
 
     /// Why the saved settings couldn't be used, once, after a start with a broken file.
@@ -241,6 +244,32 @@ impl MirzaCore {
         self.store.set_key(&service, &key)
     }
 
+    /// Tells the core whether a VPN carries the app's traffic right now. With one, a proxy on the
+    /// phone that isn't listening is left out instead of failing.
+    pub fn set_vpn(&self, on: bool) {
+        self.vpn.store(on, Ordering::Relaxed);
+    }
+
+    /// Tries to reach the chosen speech service the way a dictation would, and says how it went in
+    /// plain words. Blocks, so call it off the main thread.
+    pub fn test_connection(&self) -> Result<String, MobileError> {
+        let cfg = self.config();
+        let setting = mirza_core::net::resolve_proxy(&cfg.proxy).map_err(|e| MobileError::Settings(e.to_string()))?;
+        let proxy = self.proxy(&cfg)?;
+        let via = match (&proxy, &setting) {
+            (Some(p), _) => format!("through {}", mirza_core::net::proxy_label(p)),
+            (None, Some(p)) => {
+                format!("through the VPN ({} isn't listening)", mirza_core::net::proxy_label(p))
+            }
+            (None, None) if self.vpn.load(Ordering::Relaxed) => "through the VPN".into(),
+            (None, None) => "directly".into(),
+        };
+        runtime()
+            .block_on(providers::check(&cfg.active_provider, proxy.as_ref()))
+            .map(|ms| format!("{} answered {via} in {ms} ms.", mirza_core::config::provider_name(&cfg.active_provider)))
+            .map_err(MobileError::Network)
+    }
+
     /// The sample rate the chosen speech service wants.
     pub fn sample_rate(&self) -> u32 {
         providers::sample_rate(&self.config().active_provider)
@@ -252,7 +281,7 @@ impl MirzaCore {
         let cfg = self.config();
         let provider = cfg.active_provider.clone();
         let api_key = self.store.key(&provider).ok_or_else(|| settings::missing_key(&provider))?;
-        let proxy = mirza_core::net::resolve_proxy(&cfg.proxy).map_err(|e| MobileError::Settings(e.to_string()))?;
+        let proxy = self.proxy(&cfg)?;
         let settings = cfg.providers.get(&provider).cloned().unwrap_or_else(|| cfg.providers.soniox.clone());
         let req = StreamRequest { provider, api_key, settings, proxy };
         Ok(Dictation::start_with(req, listener, cfg.typing.persian_letters))
@@ -289,7 +318,7 @@ impl MirzaCore {
     pub fn soniox_usage(&self) -> Result<UsageInfo, MobileError> {
         let cfg = self.config();
         let key = self.store.key("soniox").ok_or_else(|| settings::missing_key("soniox"))?;
-        let proxy = mirza_core::net::resolve_proxy(&cfg.proxy).map_err(|e| MobileError::Settings(e.to_string()))?;
+        let proxy = self.proxy(&cfg)?;
         let since = cfg.credit.get("soniox").filter(|c| c.amount > 0.0).and_then(|c| usage::Date::parse(&c.since));
         let u = runtime().block_on(usage::soniox(&key, proxy.as_ref(), since)).map_err(MobileError::Network)?;
         Ok(UsageInfo {
@@ -321,8 +350,7 @@ impl MirzaCore {
     /// Asks GitHub for the latest release, through the proxy setting; None when this app is the
     /// newest. Blocks, so call it off the main thread.
     pub fn newer_release(&self) -> Result<Option<Release>, MobileError> {
-        let proxy =
-            mirza_core::net::resolve_proxy(&self.config().proxy).map_err(|e| MobileError::Settings(e.to_string()))?;
+        let proxy = self.proxy(&self.config())?;
         let latest = runtime().block_on(mirza_core::update::latest(proxy.as_ref())).map_err(MobileError::Network)?;
         Ok(mirza_core::update::is_newer(&latest.version, mirza_core::update::VERSION)
             .then_some(Release { version: latest.version, url: latest.url }))
@@ -332,6 +360,12 @@ impl MirzaCore {
 impl MirzaCore {
     fn config(&self) -> MobileConfig {
         self.config.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    /// The proxy to use now: the saved one, unless it's down and the VPN can carry the traffic.
+    fn proxy(&self, cfg: &MobileConfig) -> Result<Option<mirza_core::net::Url>, MobileError> {
+        mirza_core::net::resolve_proxy_with_vpn(&cfg.proxy, self.vpn.load(Ordering::Relaxed))
+            .map_err(|e| MobileError::Settings(e.to_string()))
     }
 
     /// A client for an AI provider with the saved settings and key.
@@ -344,7 +378,7 @@ impl MirzaCore {
         if kind.needs_key() && key.is_none() {
             return Err(MobileError::Settings(settings::missing_ai_key(kind)));
         }
-        let proxy = mirza_core::net::resolve_proxy(&cfg.proxy).map_err(|e| MobileError::Settings(e.to_string()))?;
+        let proxy = self.proxy(cfg)?;
         // The time limit is applied per text, by its length.
         mirza_core::ai::Client::new(kind, cfg.ai.get(kind), key, proxy.as_ref(), Duration::from_secs(600))
             .map_err(|e| MobileError::Settings(e.to_string()))
@@ -538,7 +572,7 @@ mod tests {
         // The refusal can end the stream before this audio is taken, so its result doesn't matter.
         let _ = d.push_audio(vec![0; 1600]);
         match rx.recv_timeout(Duration::from_secs(30)).unwrap() {
-            Heard::Error(e) => assert!(e.contains("Check that your proxy is working"), "{e}"),
+            Heard::Error(e) => assert!(e.contains("Start your proxy app"), "{e}"),
             other => panic!("expected an error, got {other:?}"),
         }
         d.finish();

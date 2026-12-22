@@ -4,6 +4,9 @@ import android.app.ActivityManager
 import android.app.Application
 import android.app.ApplicationExitInfo
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -18,6 +21,7 @@ class MirzaApp : Application() {
         super.onCreate()
         app = this
         Core.init(this)
+        watchVpn()
         History.load()
         Core.listeners.add { History.trim() }
         Notes.createChannels(this)
@@ -28,6 +32,28 @@ class MirzaApp : Application() {
                 "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
         )
         logLastExit()
+    }
+
+    /**
+     * Tells the core when a VPN (v2rayNG and the like) carries Mirza's traffic. The default network
+     * is this app's own, so an app the VPN leaves out sees none.
+     */
+    private fun watchVpn() {
+        var was = false
+        getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(
+            object : ConnectivityManager.NetworkCallback() {
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) =
+                    update(caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN))
+
+                override fun onLost(network: Network) = update(false)
+
+                fun update(on: Boolean) {
+                    Core.api.setVpn(on)
+                    if (on != was) AppLog.add(if (on) "VPN on" else "VPN off")
+                    was = on
+                }
+            },
+        )
     }
 
     /** Whether the phone force-stopped Mirza last time, which turns typing off (HyperOS does it from recents). */

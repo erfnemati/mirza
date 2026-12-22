@@ -4,11 +4,11 @@
 const { invoke } = window.__TAURI__.core;
 
 const PROVIDERS = [
-  { id: "soniox", name: "Soniox", blurb: "Multilingual streaming", env: "SONIOX_API_KEY", strict: true,
+  { id: "soniox", name: "Soniox", blurb: "About $0.12 an hour", env: "SONIOX_API_KEY", strict: true,
     keyUrl: "https://console.soniox.com", usageUrl: "https://console.soniox.com" },
-  { id: "elevenlabs", name: "ElevenLabs", blurb: "Scribe v2 real-time", env: "ELEVENLABS_API_KEY", strict: true,
+  { id: "elevenlabs", name: "ElevenLabs", blurb: "About $0.22 an hour, has a free plan", env: "ELEVENLABS_API_KEY", strict: true,
     keyUrl: "https://elevenlabs.io/app/settings/api-keys", usageUrl: "https://elevenlabs.io/app/usage" },
-  { id: "openai", name: "OpenAI", blurb: "GPT transcribe and Whisper", env: "OPENAI_API_KEY", strict: false,
+  { id: "openai", name: "OpenAI", blurb: "About $1.02 an hour", env: "OPENAI_API_KEY", strict: false,
     keyUrl: "https://platform.openai.com/api-keys", usageUrl: "https://platform.openai.com/usage" },
 ];
 
@@ -1587,7 +1587,27 @@ function pageGeneral() {
         proxyStatus.textContent = String(e);
       });
   showProxy();
-  proxy.addEventListener("change", () => save("proxy", proxy.value.trim()).then(showProxy));
+  const testResult = h("p", { class: "row-desc", attrs: { "aria-live": "polite" } });
+  const test = button(
+    "Test connection",
+    async () => {
+      test.disabled = true;
+      testResult.style.color = "";
+      testResult.textContent = "Testing…";
+      try {
+        testResult.textContent = await invoke("test_connection");
+      } catch (e) {
+        testResult.style.color = "var(--destructive)";
+        testResult.textContent = String(e);
+      }
+      test.disabled = false;
+    },
+    { size: "sm" },
+  );
+  proxy.addEventListener("change", () => {
+    testResult.textContent = "";
+    save("proxy", proxy.value.trim()).then(showProxy);
+  });
   return [
     pageHead("General"),
     group(
@@ -1628,9 +1648,9 @@ function pageGeneral() {
       row({
         label: "Proxy",
         desc: "Only needed if the speech service is blocked where you are.",
-        info: "Leave it empty to use your system's proxy: the one your VPN app sets in Windows or macOS settings, or HTTPS_PROXY. Type none to always connect directly. Formats: http://host:port, http://user:password@host:port, socks5://host:port.",
+        info: "Leave it empty to use your system's proxy: the one your VPN app sets in Windows or macOS settings, or HTTPS_PROXY. If your VPN app already covers the whole computer (TUN mode), you don't need one. Type none to always connect directly. Formats: http://host:port, http://user:password@host:port, socks5://host:port.",
         stack: true,
-        control: h("div", {}, proxy, proxyStatus),
+        control: h("div", {}, proxy, proxyStatus, h("div", { style: "margin-top:8px" }, test), testResult),
       }),
     ),
     group(
