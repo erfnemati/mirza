@@ -47,6 +47,10 @@ in:
   `mic` before each recording: the emulator turns its host microphone off by itself. In tests,
   `uiautomator dump` pauses accessibility services, so Mirza's typing stops while it runs.
 
+Gradle ignores `HTTPS_PROXY`: where one is needed, pass it as `-Dhttps.proxyHost` and
+`-Dhttps.proxyPort`. A signed test APK that installs over a released one comes from the Release
+workflow run by hand on a branch.
+
 Shortcuts, typing into desktop windows and the tray still need a real desktop, and the emulator
 says nothing about how the app feels on a real phone: say what was tested where. Desktop builds for manual
 tests come from the Release workflow run by hand (workflow artifacts).
