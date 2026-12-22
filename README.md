@@ -2,7 +2,7 @@
 
 <h1 align="center">Mirza</h1>
 
-<p align="center"><strong>Stop typing. Speak into any text box.</strong></p>
+<p align="center"><strong>Speak. Mirza types into any text box.</strong></p>
 
 <p align="center">
 Free, open-source voice typing for Windows, macOS, Linux and Android.<br>
@@ -24,9 +24,10 @@ No subscription. You bring your own speech API key, from about $0.12 per hour of
 
 - **Works where you already write:** chats, email, documents, code editors and AI prompts.
 - **Mixed languages:** Persian and English in one sentence, with proper Persian letters and half-spaces.
-- **You pay only for what you say:** 20 hours of audio is about $2.40 with Soniox.
+- **Low cost, paid by use:** 20 hours of audio is about $2.40 with Soniox.
   ElevenLabs has a [free plan](https://elevenlabs.io/pricing/api) with 2.5 hours of live transcription.
-- **No middleman:** no Mirza account or server. Your key stays on your device.
+- **Your own API key:** it is stored on your device. Your audio goes straight to the speech
+  service you choose; there is no Mirza account or server in between.
 
 Mirza turns a shortcut into a microphone for the app you’re already using.
 Draft an email, reply in chat, or dictate a prompt into your editor. Keep the
@@ -42,14 +43,6 @@ In Persian, *mirza* was a title for scribes and clerks. The name comes from
 to make it easier to get a thought into writing.
 
 With thanks to [Ali Omidvar](https://github.com/aliomidvarrr).
-
-If you’re looking for a **Wispr Flow or Hex alternative**, Mirza is an option
-for people who want to choose how their voice is transcribed and pay their
-speech provider directly. [Wispr Flow](https://wisprflow.ai/) offers a managed
-dictation service. [Hex](https://anoma.ly/hex/) runs speech recognition on the
-device and exposes a local transcription API. Mirza uses a cloud speech provider
-for dictation and can use your own OpenAI-compatible server for optional text
-revision. See the [feature and pricing research](docs/marketing-research.md).
 
 ## What you can do
 
