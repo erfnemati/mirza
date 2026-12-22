@@ -1,0 +1,17 @@
+{
+  "voice": "Marta",
+  "clips": {
+    "dictate": {
+      "spoken": "Hola Carlos, ya dejé en la carpeta compartida el resumen de la auditoría de proveedores y el catálogo de productos actualizado para revisarlo antes de la llamada.",
+      "written": "Hola Carlos, ya dejé en la carpeta compartida el resumen de la auditoría de proveedores y el catálogo de productos actualizado para revisarlo antes de la llamada."
+    },
+    "revise": {
+      "spoken": "Eh, organicemos la entrega de la guía de incorporación para el, para el nuevo software de clientes. Por favor envíale el borrador a Gonzalo, bueno no, mejor compártelo con Lucía y Mateo. Habíamos pensado incluir quince plantillas de prueba, este, subamos la cifra a veinticinco plantillas para cubrir todos los casos. Necesitamos tenerlo listo el jueves al mediodía, espera no, dejémoslo para el viernes a las tres de la tarde, así el equipo de soporte técnico puede revisarlo a fondo.",
+      "written": "Por favor coordinen la guía de incorporación para el nuevo software de clientes y compartan el borrador con Lucía y Mateo. Prepararemos veinticinco plantillas de prueba para cubrir todos los casos.\n\nEl documento final debe quedar listo el viernes a las 15:00, permitiendo que el equipo de soporte técnico lo revise a fondo."
+    },
+    "task": {
+      "spoken": "Recuérdame revisar las propuestas del nuevo proveedor de logística este jueves a las dos y media de la tarde.",
+      "written": "Revisar propuestas del nuevo proveedor de logística\nJueves, 14:30"
+    }
+  }
+}

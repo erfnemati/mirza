@@ -1,0 +1,17 @@
+{
+  "voice": "Nina",
+  "clips": {
+    "dictate": {
+      "spoken": "Selam Kerem üçüncü çeyrek pazarlama sunumunu ve güncellenmiş bütçe tablosunu ortak klasöre yükledim yarınki yönetim kurulu toplantısından önce müşteri geri bildirimleri bölümünü inceleyebilir misin",
+      "written": "Selam Kerem, üçüncü çeyrek pazarlama sunumunu ve güncellenmiş bütçe tablosunu ortak klasöre yükledim. Yarınki yönetim kurulu toplantısından önce müşteri geri bildirimleri bölümünü inceleyebilir misin?"
+    },
+    "revise": {
+      "spoken": "Günaydın ekip. Lojistik sözleşmesinin son taslağını... son taslağını az önce sisteme yükledim. Şey, onay bağlantısını Ahmet Bey'e... pardon, doğrudan Hukuk Birimi'nden Burcu Hanım'a iletmemiz gerekiyor. Kendisi sözleşme metnini ve ekteki üç ek maddeyi... yok, dört ek maddeyi ayrıntılı inceleyecek. Yani tedarikçiyle olan maddeleri netleştirmek adına bu geri bildirimi Çarşamba günü öğleden sonra saat iki buçukta... hayır, en geç saat dörtte tamamlamış olmalıyız ki cuma günkü sevkiyat planı kesinlikle gecikmesin.",
+      "written": "Günaydın ekip,\n\nLojistik sözleşmesinin son taslağını sisteme yükledim. Lütfen onay bağlantısını doğrudan Hukuk Birimi'nden Burcu Hanım'a iletin. Kendisi ana metni ve ekteki dört ek maddeyi inceleyecek.\n\nCuma günkü sevkiyat planının gecikmemesi için bu geri bildirimi Çarşamba günü saat 16:00'ya kadar tamamlamış olmamız gerekiyor."
+    },
+    "task": {
+      "spoken": "Pazartesi günü sabah saat on buçukta tedarikçi sözleşmesini imzalamayı bana hatırlat",
+      "written": "Tedarikçi sözleşmesini imzala\nPazartesi, 10:30"
+    }
+  }
+}

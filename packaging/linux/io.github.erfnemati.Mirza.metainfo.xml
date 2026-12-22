@@ -51,6 +51,14 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.3.0" date="2026-12-22">
+      <description>
+        <p>A clear message when the proxy app is off, a second try, and a "Test connection" button.
+        On Android, a proxy on the phone that is off is skipped while a VPN carries the app. The
+        speech services show their hourly price, and the settings window gets a practice field and
+        search in Recent text.</p>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-11-07">
       <description>
         <p>Voice tasks get a "Your own rules" box, on the desktop and on Android: rules for the AI

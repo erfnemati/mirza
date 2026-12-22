@@ -76,7 +76,8 @@ object Setup {
         list += Step(
             Fix.KEY,
             "${serviceName(service)} API key",
-            "Mirza sends your voice to ${serviceName(service)} with your own key.",
+            "Mirza sends your voice to ${serviceName(service)} with your own key. " +
+                "You get the key on the Speech service screen; the service charges you by the hour of audio.",
             Core.keySet(service),
             "Enter key",
         )

@@ -1,0 +1,152 @@
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6.6rem);
+  min-height: clamp(33rem, 41vw, 39rem);
+  padding-block: 3.4rem 4.4rem;
+}
+.hero-voice {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 3.3rem 0 1.2rem;
+}
+.hero-voice::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: -18% -18% -24%;
+  background: radial-gradient(ellipse at 64% 36%, #8189bd3d, transparent 55%),
+              radial-gradient(ellipse at 30% 60%, #4e9e755f, transparent 62%);
+  mask-image: radial-gradient(ellipse, #000 36%, transparent 71%);
+  pointer-events: none;
+}
+.message-preview {
+  color: #192921;
+  background: #f5faf7;
+  border: 1px solid #e2ede5;
+  border-radius: 1.45rem;
+  padding: clamp(1.15rem, 2.8vw, 1.75rem);
+  box-shadow: 0 2px 0 #ffffff2f inset, 0 1.4rem 4rem #0005;
+}
+.speech-chip {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  position: absolute;
+  inset-block-start: 1.4rem;
+  inset-inline-end: 1.25rem;
+  background: #152821;
+  border: 1px solid #60786c;
+  border-radius: 2rem;
+  padding: .45rem .9rem .45rem .48rem;
+  padding-inline: .48rem .9rem;
+  box-shadow: 0 .6rem 1.5rem #111a194f;
+}
+.speech-mic {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: #172e25;
+  background: #b4f3cc;
+  border-radius: 50%;
+}
+.speech-mic .icon {width: 1.13rem; height: 1.13rem}
+.speech-bars {display: flex; align-items: center; gap: .17rem; direction: ltr}
+.speech-bars i {width: .16rem; height: .86rem; border-radius: .3rem; background: #b4f3cc; transform: scaleY(.5)}
+.speech-bars i:nth-child(2n) {transform: scaleY(.84); background: #e1e3fd}
+.speech-bars i:nth-child(3n) {transform: scaleY(1.3)}
+.speech-bars i:nth-child(7) {transform: scaleY(.28)}
+.message-label, .message-ready {display: flex; align-items: center; gap: .5rem; font-weight: 630; font-size: .87rem}
+.message-label {color: #465b4f}
+.message-label .icon, .message-ready .icon {width: 1rem; height: 1rem}
+.message-field {
+  margin-block: .85rem .8rem;
+  padding: .85rem .95rem;
+  background: #fff;
+  border: 1px solid #bfd6c6;
+  border-radius: .75rem;
+  min-height: 4.75rem;
+  display: grid;
+  align-items: center;
+  font-size: clamp(1.04rem, 1.65vw, 1.35rem);
+  line-height: 1.55;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.message-field > span {grid-area: 1 / 1}
+.message-field > span:not(:first-child) {opacity: 0}
+.message-ready {color: #256447; padding-inline-end: 2.55rem}
+.hero-motion {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 2rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  padding: 0;
+  color: #256447;
+  background: #e7f2eb;
+  border: 1px solid #c7dece;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.hero-motion:hover {background: #d8ecdf}
+.hero-motion-toggle:focus-visible + .hero-motion {outline: 2px solid #256447; outline-offset: 2px}
+.hero-motion .icon {width: .95rem; height: .95rem}
+.hero-motion .motion-label-reduced {display: none}
+.hero-motion .motion-play {display: none}
+
+.speech-mic {animation: mic-pulse 1.4s ease-in-out infinite}
+.speech-bars i {animation: dictation-beat var(--beat, .64s) ease-in-out var(--phase, -.2s) infinite alternate}
+.speech-bars i:nth-child(2n) {--beat: .43s; --phase: -.4s}
+.speech-bars i:nth-child(3n) {--beat: .56s; --phase: -.12s}
+.speech-bars i:nth-child(5n) {--beat: .48s; --phase: -.39s}
+.message-field > span {animation: phrase-cycle 9.3s linear infinite both}
+.message-field > :nth-child(2) {animation-delay: 3.1s}
+.message-field > :nth-child(3) {animation-delay: 6.2s}
+[dir="rtl"] .message-field {--clip-left: 100%; --clip-right: 0%}
+@keyframes dictation-beat {from {transform: scaleY(.24)} to {transform: scaleY(1.5)}}
+@keyframes mic-pulse {
+  0%, 100% {transform: scale(1); box-shadow: 0 0 0 0 #b4f3cc77}
+  50% {transform: scale(1.16); box-shadow: 0 0 0 .24rem #b4f3cc33}
+}
+@keyframes phrase-cycle {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 var(--clip-right, 100%) 0 var(--clip-left, 0%));
+    animation-timing-function: steps(18, end);
+  }
+  10%, 29% {opacity: 1; clip-path: inset(0)}
+  33.333%, 100% {opacity: 0; clip-path: inset(0)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-motion-toggle:checked ~ :is(.speech-chip, .message-preview) :is(.speech-mic, .speech-bars i, .message-field > span) {
+    animation-play-state: paused;
+  }
+  .hero-motion-toggle:checked + .hero-motion .motion-pause {display: none}
+  .hero-motion-toggle:checked + .hero-motion .motion-play {display: block}
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion-toggle:not(:checked) ~ :is(.speech-chip, .message-preview) :is(.speech-mic, .speech-bars i, .message-field > span) {
+    animation: none;
+  }
+  .hero-motion .motion-label-reduced {display: block}
+  .hero-motion .motion-label-default {display: none}
+  .hero-motion-toggle:not(:checked) + .hero-motion .motion-pause {display: none}
+  .hero-motion-toggle:not(:checked) + .hero-motion .motion-play {display: block}
+}
+@media (max-width: 50rem) {
+  .hero-inner {grid-template-columns: 1fr; gap: 1.1rem; min-height: 0; padding-block: 3.1rem 2.65rem}
+  .hero-voice {width: min(100%, 34rem); margin-inline: auto; padding-block-end: 0}
+  .hero-motion {inset-block-end: .75rem}
+}
+@media (max-width: 32rem) {
+  .hero-inner {padding-block: 2.65rem 2.2rem}
+  .hero-voice {padding-block-start: 2.4rem}
+  .speech-chip {inset-block-start: .8rem; inset-inline-end: .85rem}
+}

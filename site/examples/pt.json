@@ -1,0 +1,17 @@
+{
+  "voice": "Bianca",
+  "clips": {
+    "dictate": {
+      "spoken": "Oi Mariana, acabei de subir a planilha com os indicadores do trimestre e a proposta técnica na pasta compartilhada. Dê uma olhada nos dados antes da nossa conversa de alinhamento.",
+      "written": "Oi Mariana, acabei de subir a planilha com os indicadores do trimestre e a proposta técnica na pasta compartilhada. Dê uma olhada nos dados antes da nossa conversa de alinhamento."
+    },
+    "revise": {
+      "spoken": "Oi Rafael, bom, é... a gente tem a gente tem que fechar a apresentação da campanha de marketing hoje. Manda o arquivo atualizado pro Lucas... ah não, espera, melhor mandar direto pra Camila da controladoria. A gente vai precisar incluir três... tipo não, quatro cenários de investimento no relatório final. A reunião com a diretoria ficou pra quinta-feira às dez horas, então precisamos entregar tudo na quarta até as dezessete horas.",
+      "written": "Por favor, finalize a apresentação da campanha de marketing e envie o arquivo atualizado diretamente para a Camila da controladoria. Precisamos incluir quatro cenários de investimento no relatório final. Como a reunião com a diretoria será na quinta-feira às 10:00, tudo deve estar concluído até quarta-feira às 17:00."
+    },
+    "task": {
+      "spoken": "Me lembra de agendar a sala de reuniões na terça-feira às quatorze horas.",
+      "written": "Agendar sala de reuniões\nTerça-feira, 14:00"
+    }
+  }
+}

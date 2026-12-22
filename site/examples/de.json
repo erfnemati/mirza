@@ -1,0 +1,17 @@
+{
+  "voice": "Jonas",
+  "clips": {
+    "dictate": {
+      "spoken": "Hallo Sandra, ich habe die Entwürfe für den Messeflyer im Projektordner hochgeladen. Bitte schau dir die zweite Seite an und gib mir bis vierzehn Uhr Bescheid.",
+      "written": "Hallo Sandra, ich habe die Entwürfe für den Messeflyer im Projektordner hochgeladen. Bitte schau dir die zweite Seite an und gib mir bis 14:00 Uhr Bescheid."
+    },
+    "revise": {
+      "spoken": "Guten Morgen, also äh wir müssen wir müssen heute die Unterlagen für die interne Schulung vorbereiten. Schick die aktuellen Entwürfe bitte direkt per Mail an Michael... ach nein, warte, lieber an Frau Sommer aus dem Personalbereich. Wir brauchen dafür zunächst drei... hm nein, insgesamt fünf gedruckte Exemplare des Leitfadens. Das Treffen findet am Donnerstag um zehn Uhr statt, also muss alles spätestens bis Mittwoch um sechzehn Uhr fertig auf ihrem Schreibtisch liegen.",
+      "written": "Bitte bereite heute die Unterlagen für die interne Schulung vor und sende die Entwürfe direkt an Frau Sommer aus dem Personalbereich. Wir benötigen fünf gedruckte Exemplare des Leitfadens. Da das Treffen am Donnerstag um 10:00 Uhr stattfindet, muss bis Mittwoch um 16:00 Uhr alles auf ihrem Schreibtisch liegen."
+    },
+    "task": {
+      "spoken": "Erinnere mich daran, am Freitag um vierzehn Uhr dreißig den Konferenzraum für die Quartalsbesprechung zu buchen.",
+      "written": "Konferenzraum für Quartalsbesprechung buchen\nFreitag, 14:30 Uhr"
+    }
+  }
+}

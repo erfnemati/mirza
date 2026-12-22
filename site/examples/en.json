@@ -1,0 +1,17 @@
+{
+  "voice": "Grace",
+  "clips": {
+    "dictate": {
+      "spoken": "Hi Maya, could you add the updated shipping figures to the Friday handover? Please keep the warehouse totals on a separate tab so the support team can find them quickly.",
+      "written": "Hi Maya, could you add the updated shipping figures to the Friday handover? Please keep the warehouse totals on a separate tab so the support team can find them quickly."
+    },
+    "revise": {
+      "spoken": "Um, quick update for the team. Could we move the supplier review to Wednesday, no, sorry, Thursday at half past two? I want the draft, the draft with the freight estimate, in the shared folder by Wednesday afternoon. And, uh, send the meeting invite to Jordan, actually make that Maya and Jordan. If the supplier still hasn't confirmed the delivery date, leave it marked as pending in the draft. Don't put in a guess.",
+      "written": "Please move the supplier review to Thursday at 2:30 p.m. and invite Maya and Jordan. Put the draft with the freight estimate in the shared folder by Wednesday afternoon.\n\nIf the supplier hasn’t confirmed the delivery date, mark it as pending rather than guessing."
+    },
+    "task": {
+      "spoken": "Remind me on Tuesday at nine in the morning to call the warehouse and confirm the delivery slot for the replacement parts.",
+      "written": "Confirm the replacement-parts delivery slot\nTuesday, 9:00 a.m."
+    }
+  }
+}
