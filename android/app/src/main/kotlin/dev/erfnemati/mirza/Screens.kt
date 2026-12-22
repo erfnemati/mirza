@@ -49,8 +49,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import dev.erfnemati.mirza.core.MobileException
 import dev.erfnemati.mirza.core.SoundKind
 import dev.erfnemati.mirza.core.coreVersion
+import kotlin.concurrent.thread
 
 enum class Screen(val title: String) {
     HOME("Mirza"),
@@ -281,9 +283,9 @@ private fun NavRow(title: String, detail: String, onClick: () -> Unit) {
 private class Service(val id: String, val blurb: String, val keyUrl: String, val strict: Boolean)
 
 private val SERVICES = listOf(
-    Service("soniox", "Real-time, strong in Persian", "https://console.soniox.com", true),
-    Service("elevenlabs", "Scribe v2 real-time", "https://elevenlabs.io/app/settings/api-keys", true),
-    Service("openai", "GPT transcribe and Whisper", "https://platform.openai.com/api-keys", false),
+    Service("soniox", "Strong in Persian. About \$0.12 an hour", "https://console.soniox.com", true),
+    Service("elevenlabs", "About \$0.22 an hour, has a free plan", "https://elevenlabs.io/app/settings/api-keys", true),
+    Service("openai", "About \$1.02 an hour", "https://platform.openai.com/api-keys", false),
 )
 
 @Composable
@@ -378,6 +380,43 @@ fun KeyField(service: String, name: String = serviceName(service)) {
     }
 }
 
+/** Tries the speech service the way a dictation reaches it, and says how it went. */
+@Composable
+private fun ConnectionTest(s: Settings) {
+    // A result belongs to the proxy and service it was made with.
+    var result by remember(s.proxy, s.activeProvider) { mutableStateOf<Pair<Boolean, String>?>(null) }
+    var testing by remember { mutableStateOf(false) }
+    ButtonRow {
+        OutlinedButton(
+            enabled = !testing,
+            onClick = {
+                testing = true
+                result = null
+                thread(name = "mirza-test") {
+                    val r = try {
+                        true to Core.api.testConnection().replaceFirstChar { it.uppercase() }
+                    } catch (e: MobileException) {
+                        false to (e.message ?: "The test failed.").replaceFirstChar { it.uppercase() }
+                    }
+                    AppLog.add("connection test: ${r.second}")
+                    toMain {
+                        result = r
+                        testing = false
+                    }
+                }
+            },
+        ) { Text(if (testing) "Testing..." else "Test connection") }
+    }
+    result?.let { (ok, text) ->
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
+    }
+}
+
 @Composable
 fun GeneralScreen(a: Actions) {
     val s = Core.settings
@@ -385,9 +424,11 @@ fun GeneralScreen(a: Actions) {
         TextSetting(
             "Proxy",
             s.proxy,
-            "Empty connects directly. Or http://host:port, socks5://host:port. Used for every connection.",
+            "With v2rayNG or another VPN on, leave this empty. Otherwise socks5://host:port or " +
+                "http://host:port. Used for every connection.",
             keyboard = KeyboardType.Uri,
         ) { Core.set("proxy", it.trim()) }
+        ConnectionTest(s)
     }
     Section(null) {
         SwitchRow("Sounds", "A short sound when dictation starts and stops, and on errors.", s.sounds) { Core.set("sounds", it) }

@@ -71,6 +71,34 @@ pub fn start(
     })
 }
 
+/// Tries to reach a provider's API through `proxy`, without using its key, and returns how long
+/// it took in milliseconds. Any answer from the service counts, except a refusal by location.
+pub async fn check(provider: &str, proxy: Option<&Url>) -> Result<u128, String> {
+    let service = crate::config::provider_name(provider);
+    let host = match provider {
+        "elevenlabs" => "api.elevenlabs.io",
+        "openai" => "api.openai.com",
+        _ => "api.soniox.com",
+    };
+    let started = std::time::Instant::now();
+    let timeout = std::time::Duration::from_secs(10);
+    // The plain connection first: it says whether the proxy itself is there.
+    tokio::time::timeout(timeout, crate::net::tcp_to(host, 443, proxy))
+        .await
+        .map_err(|_| stalled(service, proxy))?
+        .map_err(|e| connect_error(service, &e, proxy))?;
+    // A proxy app often accepts the connection before it reaches the server, so ask for a page.
+    let answer = crate::usage::http_client(proxy, timeout)?
+        .get(format!("https://{host}/v1/models"))
+        .send()
+        .await
+        .map_err(|_| network_error(&format!("{service} isn't answering"), "no reply", service, proxy))?;
+    if answer.status().as_u16() == 403 {
+        return Err(format!("{service} refused the connection (403). Try a proxy or VPN server in another country."));
+    }
+    Ok(started.elapsed().as_millis())
+}
+
 /// Why connecting to `service` failed, in plain words, with what usually helps.
 pub(crate) fn connect_error(service: &str, e: &NetError, proxy: Option<&Url>) -> String {
     match e {
@@ -79,6 +107,9 @@ pub(crate) fn connect_error(service: &str, e: &NetError, proxy: Option<&Url>) ->
         }
         NetError::Ws(WsError::Http(resp)) => format!("{service} answered {}", resp.status()),
         NetError::BadProxy(_) => e.to_string(),
+        NetError::ProxyDown { .. } => {
+            format!("{e}. Start your proxy app, or check the address and port in Settings > General.")
+        }
         NetError::Ws(w) => network_error(&format!("couldn't connect to {service}"), &ws_reason(w), service, proxy),
         other => network_error(&format!("couldn't connect to {service}"), &other.to_string(), service, proxy),
     }

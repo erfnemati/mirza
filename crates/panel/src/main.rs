@@ -10,7 +10,7 @@ use mirza_core::ai::{self, revise};
 use mirza_core::config::{self, Config, Shortcut};
 use mirza_core::ipc::{self, Reply, Request, Snapshot};
 use mirza_core::models;
-use mirza_core::{net, secrets};
+use mirza_core::{net, providers, secrets};
 use serde::Serialize;
 use tauri::{Emitter, Manager};
 
@@ -171,6 +171,16 @@ fn proxy_in_use() -> Result<String, String> {
         Ok(None) => Ok(String::new()),
         Err(e) => Err(e.to_string()),
     }
+}
+
+/// Tries to reach the chosen speech service the way a dictation would.
+#[tauri::command]
+async fn test_connection() -> Result<String, String> {
+    let cfg = Config::load(&config::config_path()).unwrap_or_default();
+    let proxy = net::resolve_proxy(&cfg.proxy).map_err(|e| e.to_string())?;
+    let ms = providers::check(&cfg.active_provider, proxy.as_ref()).await?;
+    let via = proxy.map_or_else(|| "directly".into(), |p| format!("through {}", net::proxy_label(&p)));
+    Ok(format!("{} answered {via} in {ms} ms.", config::provider_name(&cfg.active_provider)))
 }
 
 /// Live state from the daemon; None when it isn't running.
@@ -337,6 +347,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             load,
             proxy_in_use,
+            test_connection,
             snapshot,
             send,
             set_setting,

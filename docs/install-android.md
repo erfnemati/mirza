@@ -72,3 +72,13 @@ an older version over a newer one.
 
 If you had the earlier test app ("Mirza trial"), uninstall it, or at least turn off "Mirza trial
 typing" in the accessibility settings; otherwise two bubbles show.
+
+## With a VPN or proxy app (v2rayNG and others)
+
+- If the app runs as a VPN (v2rayNG does by default), leave **General > Proxy** in Mirza empty.
+  Mirza's traffic then goes through the VPN.
+- If you use only the app's local proxy, enter it with its scheme, such as
+  `socks5://127.0.0.1:10808` (check the port in the app's settings).
+- **General > Test connection** says whether the speech service answers, and how.
+- If Mirza is left out by the VPN app's per-app list, turn it on there.
+- Some phones stop VPN apps in the background: turn off battery limits for the VPN app too.
