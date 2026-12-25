@@ -226,7 +226,12 @@ fn run(
     };
 
     let flush = |b: &mut Backend, pending: &mut String, held: bool, report: &mut dyn FnMut(Option<io::Error>)| {
-        if pending.is_empty() || held || !focus.ok() {
+        if pending.is_empty() || held {
+            return;
+        }
+        // Waiting for the window now: an earlier typing error isn't the reason.
+        if !focus.ok() {
+            report(None);
             return;
         }
         let paste = opts.paste_over_chars > 0 && pending.chars().count() > opts.paste_over_chars;

@@ -658,11 +658,12 @@ impl Daemon {
                 }
             }
         }
-        let untyped = d.outcome.held.then(|| untyped_message(&d.outcome));
+        let recent = self.cfg.history_size > 0;
+        let untyped = d.outcome.held.then(|| untyped_message(&d.outcome, recent));
         if let Some(e) = d.error {
             self.status.last_error = e.clone();
             let body = if d.outcome.clipboard_failed {
-                format!("{e}\n{}", untyped_message(&d.outcome))
+                format!("{e}\n{}", untyped_message(&d.outcome, recent))
             } else if d.outcome.held || (!text.is_empty() && d.outcome.copied) {
                 format!("{e}\nThe text so far is in your clipboard.")
             } else {
@@ -1369,15 +1370,15 @@ impl Daemon {
 }
 
 /// What to tell the user when some of the text wasn't typed.
-fn untyped_message(o: &Outcome) -> String {
+fn untyped_message(o: &Outcome, in_recent: bool) -> String {
     let why = match &o.problem {
         Some(p) => format!(": {}", p.trim_end_matches('.')),
         None => " because another window was active".into(),
     };
-    let kept = if o.clipboard_failed {
-        "Copying it failed too; it's in Recent text in Settings."
-    } else {
-        "It's in your clipboard."
+    let kept = match (o.clipboard_failed, in_recent) {
+        (false, _) => "It's in your clipboard.",
+        (true, true) => "Copying it failed too; it's in Recent text in Settings.",
+        (true, false) => "Copying it failed too.",
     };
     format!("Part of the text wasn't typed{why}. {kept}")
 }
