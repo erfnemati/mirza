@@ -3,7 +3,7 @@
 //! which only the user can read.
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use crate::config::{config_dir, write_private};
 
@@ -56,15 +56,31 @@ pub fn get(provider: &str) -> Option<(String, Source)> {
 }
 
 pub fn set(provider: &str, key: &str) -> std::io::Result<()> {
-    let mut keys = read_file();
+    std::fs::create_dir_all(config_dir())?;
+    set_in(&keys_path(), provider, key)
+}
+
+fn set_in(path: &Path, provider: &str, key: &str) -> std::io::Result<()> {
+    // A file with a typo is left alone: saving one key must not drop the others.
+    let mut keys: BTreeMap<String, String> = match std::fs::read_to_string(path) {
+        // `message`, not the whole error: that one quotes the line, key and all.
+        Ok(s) => toml::from_str(&s).map_err(|e: toml::de::Error| {
+            std::io::Error::other(format!(
+                "{} has an error, so it wasn't changed. Fix or remove it. ({})",
+                path.display(),
+                e.message()
+            ))
+        })?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => BTreeMap::new(),
+        Err(e) => return Err(e),
+    };
     if key.trim().is_empty() {
         keys.remove(provider);
     } else {
         keys.insert(provider.to_owned(), key.trim().to_owned());
     }
-    std::fs::create_dir_all(config_dir())?;
     let body = toml::to_string(&keys).map_err(std::io::Error::other)?;
-    write_private(&keys_path(), &format!("# API keys, one per provider. Keep this file private.\n{body}"))
+    write_private(path, &format!("# API keys, one per provider. Keep this file private.\n{body}"))
 }
 
 /// Every service that can have a key: the speech providers, then the AI
@@ -82,6 +98,17 @@ pub fn services() -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_broken_keys_file_is_kept() {
+        let path = std::env::temp_dir().join(format!("mirza-keys-{}.toml", std::process::id()));
+        std::fs::write(&path, "soniox = \"abc123\nopenai = \"def\"\n").unwrap();
+        let before = std::fs::read(&path).unwrap();
+        let err = set_in(&path, "claude", "new").unwrap_err().to_string();
+        assert!(!err.contains("abc123"), "no key in the message: {err}");
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        std::fs::remove_file(&path).unwrap();
+    }
 
     #[test]
     fn env_names_per_service() {

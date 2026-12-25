@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde::{Deserialize, Serialize};
 
@@ -374,7 +375,13 @@ impl Config {
 /// Edits the config file in place, keeping comments and layout, and checks
 /// that the result is still a valid config before saving it.
 pub fn update_file(path: &Path, f: impl FnOnce(&mut toml_edit::DocumentMut)) -> std::io::Result<()> {
-    let text = std::fs::read_to_string(path).unwrap_or_default();
+    // Only a missing file counts as empty: writing over one that can't be read
+    // would lose every setting in it.
+    let text = match std::fs::read_to_string(path) {
+        Ok(t) => t,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(e) => return Err(e),
+    };
     let mut doc: toml_edit::DocumentMut = text.parse().map_err(std::io::Error::other)?;
     f(&mut doc);
     let out = doc.to_string();
@@ -453,8 +460,12 @@ pub fn set_shortcuts(doc: &mut toml_edit::DocumentMut, list: &[Shortcut]) {
 
 /// Writes a file readable only by the user.
 pub fn write_private(path: &Path, contents: &str) -> std::io::Result<()> {
-    let tmp = path.with_extension("tmp");
-    {
+    // A file that is a link (settings kept with dotfiles) stays a link.
+    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_owned());
+    // Its own name for each write: the app and the settings window may save at once.
+    static WRITES: AtomicU64 = AtomicU64::new(0);
+    let tmp = path.with_extension(format!("tmp-{}-{}", std::process::id(), WRITES.fetch_add(1, Ordering::Relaxed)));
+    let written = (|| {
         let mut opts = std::fs::OpenOptions::new();
         opts.write(true).create(true).truncate(true);
         #[cfg(unix)]
@@ -462,8 +473,12 @@ pub fn write_private(path: &Path, contents: &str) -> std::io::Result<()> {
         let mut f = opts.open(&tmp)?;
         std::io::Write::write_all(&mut f, contents.as_bytes())?;
         f.sync_all()?;
+        std::fs::rename(&tmp, &path)
+    })();
+    if written.is_err() {
+        let _ = std::fs::remove_file(&tmp);
     }
-    std::fs::rename(&tmp, path)
+    written
 }
 
 /// The file written on first run. Everything here can also be changed in the
@@ -653,6 +668,31 @@ mod tests {
         let ids: Vec<String> = cfg.shortcuts.iter().map(Shortcut::id).collect();
         assert_eq!(ids, ["revise-toggle", "revise-hold"]);
         assert_eq!(Config::default().revision.kind(), None, "off by default");
+    }
+
+    #[test]
+    fn an_unreadable_file_is_not_written_over() {
+        let dir = std::env::temp_dir().join(format!("mirza-config-unreadable-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("config.toml");
+        std::fs::write(&path, [0xff, 0xfe, b'x']).unwrap();
+        assert!(update_file(&path, |doc| doc["sounds"] = toml_edit::value(false)).is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), [0xff, 0xfe, b'x']);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn saving_through_a_link_keeps_the_link() {
+        let dir = std::env::temp_dir().join(format!("mirza-config-link-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (real, link) = (dir.join("real.toml"), dir.join("config.toml"));
+        std::fs::write(&real, "sounds = true\n").unwrap();
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        update_file(&link, |doc| doc["sounds"] = toml_edit::value(false)).unwrap();
+        assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        assert_eq!(std::fs::read_to_string(&real).unwrap(), "sounds = false\n");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
