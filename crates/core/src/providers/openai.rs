@@ -75,6 +75,33 @@ struct ServerMsg {
     error: Option<Value>,
 }
 
+/// The text so far of each segment still being transcribed. Each delta holds
+/// only the new words; the guess shown is all of them.
+#[derive(Default)]
+struct Guess(Vec<(String, String)>);
+
+impl Guess {
+    fn add(&mut self, item: &str, delta: &str) {
+        match self.0.iter_mut().find(|(id, _)| id == item) {
+            Some((_, text)) => text.push_str(delta),
+            None => self.0.push((item.to_owned(), delta.to_owned())),
+        }
+    }
+
+    fn done(&mut self, item: &str) {
+        self.0.retain(|(id, _)| id != item);
+    }
+
+    /// What follows the settled text; `settled` says whether there is any.
+    fn text(&self, settled: bool) -> String {
+        let words: Vec<&str> = self.0.iter().map(|(_, t)| t.trim()).filter(|t| !t.is_empty()).collect();
+        match words.join(" ") {
+            w if w.is_empty() || !settled => w,
+            w => format!(" {w}"),
+        }
+    }
+}
+
 /// Decides when to commit, from the audio sent so far.
 #[derive(Default)]
 struct Segmenter {
@@ -119,6 +146,7 @@ pub async fn stream(
     let b64 = base64::engine::general_purpose::STANDARD;
     let mut seg = Segmenter::default();
     let mut joiner = Joiner::default();
+    let mut guess = Guess::default();
     let mut waiting: HashSet<String> = HashSet::new(); // committed items without a transcript yet
     let mut commits_in_flight = 0usize; // commits not yet acknowledged
     let mut audio_open = true;
@@ -185,7 +213,8 @@ pub async fn stream(
                         if !m.delta.trim().is_empty() {
                             let _ = events.send(SttEvent::Heard);
                         }
-                        let _ = events.send(SttEvent::Partial(m.delta));
+                        guess.add(&m.item_id, &m.delta);
+                        let _ = events.send(SttEvent::Partial(guess.text(joiner.started())));
                     }
                     "conversation.item.input_audio_transcription.completed" => {
                         waiting.remove(&m.item_id);
@@ -193,10 +222,13 @@ pub async fn stream(
                             let _ = events.send(SttEvent::Heard);
                             let _ = events.send(SttEvent::Final(t));
                         }
-                        let _ = events.send(SttEvent::Partial(String::new()));
+                        guess.done(&m.item_id);
+                        let _ = events.send(SttEvent::Partial(guess.text(joiner.started())));
                     }
                     "conversation.item.input_audio_transcription.failed" => {
                         waiting.remove(&m.item_id);
+                        guess.done(&m.item_id);
+                        let _ = events.send(SttEvent::Partial(guess.text(joiner.started())));
                         tracing::warn!("OpenAI could not transcribe a segment: {text}");
                     }
                     "error" => {
@@ -245,6 +277,20 @@ mod tests {
         let t = &m["session"]["audio"]["input"]["transcription"];
         assert_eq!(t["language"], "fa");
         assert_eq!(t["prompt"], "Mirza");
+    }
+
+    #[test]
+    fn deltas_add_up_to_the_guess() {
+        let mut g = Guess::default();
+        g.add("a", "Hello");
+        g.add("a", " there");
+        assert_eq!(g.text(false), "Hello there");
+        g.add("b", "Again");
+        assert_eq!(g.text(true), " Hello there Again");
+        g.done("a");
+        assert_eq!(g.text(true), " Again");
+        g.done("b");
+        assert_eq!(g.text(true), "");
     }
 
     #[test]
