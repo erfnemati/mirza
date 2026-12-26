@@ -154,6 +154,11 @@ pub(crate) struct Joiner {
 }
 
 impl Joiner {
+    /// Whether any text has been handed out.
+    pub fn started(&self) -> bool {
+        self.started
+    }
+
     /// The text to type for the next segment, or None if it is empty.
     pub fn next(&mut self, text: &str) -> Option<String> {
         let t = text.trim();

@@ -70,6 +70,10 @@ pub struct Outcome {
     pub held: bool,
     /// The whole transcript was put in the clipboard.
     pub copied: bool,
+    /// Why the last try at typing or copying failed, if it did.
+    pub problem: Option<String>,
+    /// The untyped rest couldn't be put in the clipboard either.
+    pub clipboard_failed: bool,
 }
 
 /// Something the user may want to hear about while a session runs.
@@ -212,10 +216,22 @@ fn run(
     let mut pending = String::new();
     let mut paused = false;
     let mut held = false;
-    let mut report = |e: io::Error| on_event(Event::Error(e.to_string()));
+    let mut problem = None;
+    // None: typing works (again).
+    let mut report = |e: Option<io::Error>| {
+        problem = e.map(|e| e.to_string());
+        if let Some(e) = &problem {
+            on_event(Event::Error(e.clone()));
+        }
+    };
 
-    let flush = |b: &mut Backend, pending: &mut String, held: bool, report: &mut dyn FnMut(io::Error)| {
-        if pending.is_empty() || held || !focus.ok() {
+    let flush = |b: &mut Backend, pending: &mut String, held: bool, report: &mut dyn FnMut(Option<io::Error>)| {
+        if pending.is_empty() || held {
+            return;
+        }
+        // Waiting for the window now: an earlier typing error isn't the reason.
+        if !focus.ok() {
+            report(None);
             return;
         }
         let paste = opts.paste_over_chars > 0 && pending.chars().count() > opts.paste_over_chars;
@@ -223,14 +239,18 @@ fn run(
         match typed {
             Ok(Typed::Chars(n)) => {
                 tracing::debug!("typed {n} characters");
+                report(None);
                 let cut = pending.char_indices().nth(n).map_or(pending.len(), |(i, _)| i);
                 pending.drain(..cut);
             }
             Ok(Typed::Unmappable) => match b.paste(pending, &opts) {
-                Ok(()) => pending.clear(),
-                Err(e) => report(e),
+                Ok(()) => {
+                    pending.clear();
+                    report(None);
+                }
+                Err(e) => report(Some(e)),
             },
-            Err(e) => report(e),
+            Err(e) => report(Some(e)),
         }
     };
 
@@ -276,14 +296,16 @@ fn run(
     } else {
         None
     };
-    let mut copied = false;
-    if let Some(c) = clip {
-        match b.copy(c) {
-            Ok(()) => copied = !held,
-            Err(e) => report(e),
-        }
+    let (mut copied, mut clipboard_failed) = (false, false);
+    if let Some(c) = clip
+        && let Err(e) = b.copy(c)
+    {
+        clipboard_failed = held;
+        on_event(Event::Error(e.to_string()));
+    } else if clip.is_some() {
+        copied = !held;
     }
-    Outcome { text, held, copied }
+    Outcome { text, held, copied, problem, clipboard_failed }
 }
 
 #[cfg(test)]

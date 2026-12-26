@@ -636,7 +636,10 @@ impl Daemon {
             d.outcome.copied,
             d.error
         );
-        self.status.state = if self.session.is_some() { State::Listening } else { State::Idle };
+        // A session started meanwhile keeps its own state.
+        if self.session.is_none() {
+            self.status.state = State::Idle;
+        }
         if let Some(said) = d.task.clone() {
             self.task_session_done(d, said).await;
             return;
@@ -655,14 +658,22 @@ impl Daemon {
                 }
             }
         }
+        let recent = self.cfg.history_size > 0;
+        let untyped = d.outcome.held.then(|| untyped_message(&d.outcome, recent));
         if let Some(e) = d.error {
             self.status.last_error = e.clone();
-            let body = if d.outcome.held || (!text.is_empty() && d.outcome.copied) {
+            let body = if d.outcome.clipboard_failed {
+                format!("{e}\n{}", untyped_message(&d.outcome, recent))
+            } else if d.outcome.held || (!text.is_empty() && d.outcome.copied) {
                 format!("{e}\nThe text so far is in your clipboard.")
             } else {
                 e
             };
             self.desktop.notify("Dictation failed", &body, true, d.note).await;
+        } else if let Some(why) = untyped.as_ref().filter(|_| d.outcome.problem.is_some()) {
+            // Typing itself failed: shown even with notifications off.
+            self.status.last_error = why.clone();
+            self.desktop.notify("Not typed", why, true, d.note).await;
         } else if let Some(why) = d.unrevised {
             // Shown even with notifications off: the text isn't what was asked for.
             self.status.last_error = format!("Typed without AI revision. {why}");
@@ -676,10 +687,7 @@ impl Daemon {
                 }
                 (Reason::Cancelled, _, _) => ("Cancelled", String::new()),
                 (_, true, _) => ("Stopped", "No speech recognized".into()),
-                (_, false, true) => (
-                    "Stopped",
-                    "Part of the text wasn't typed because another window was active. It's in your clipboard.".into(),
-                ),
+                (_, false, true) => ("Stopped", untyped.clone().unwrap_or_default()),
                 (Reason::Silence, false, false) => ("Stopped after silence", String::new()),
                 (Reason::MaxLength, false, false) => ("Stopped: time limit reached", String::new()),
                 _ => (
@@ -688,8 +696,8 @@ impl Daemon {
                 ),
             };
             self.desktop.notify(summary, &body, false, d.note).await;
-        } else if d.outcome.held {
-            self.desktop.notify("Part of the text wasn't typed", "It's in your clipboard.", false, d.note).await;
+        } else if let Some(why) = &untyped {
+            self.desktop.notify("Not typed", why, false, d.note).await;
         }
         let _ = d.id;
         self.update_tray().await;
@@ -1359,6 +1367,20 @@ impl Daemon {
             _ => {}
         }
     }
+}
+
+/// What to tell the user when some of the text wasn't typed.
+fn untyped_message(o: &Outcome, in_recent: bool) -> String {
+    let why = match &o.problem {
+        Some(p) => format!(": {}", p.trim_end_matches('.')),
+        None => " because another window was active".into(),
+    };
+    let kept = match (o.clipboard_failed, in_recent) {
+        (false, _) => "It's in your clipboard.",
+        (true, true) => "Copying it failed too; it's in Recent text in Settings.",
+        (true, false) => "Copying it failed too.",
+    };
+    format!("Part of the text wasn't typed{why}. {kept}")
 }
 
 fn mtime(p: &std::path::Path) -> Option<SystemTime> {

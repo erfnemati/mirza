@@ -174,6 +174,8 @@ class TypingService : AccessibilityService() {
      * speech service.
      */
     fun type(text: String): String? {
+        // The phone may have been locked during a dictation.
+        if (locked()) return "the phone is locked"
         val node = target() ?: return "no text field"
         if (node.isPassword) return "a password field"
         val app = node.packageName
